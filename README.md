@@ -43,13 +43,12 @@ app/
     design/          gallery + lightbox + process    (day)
     about/           bio, services, FAQ, contact form (day)
     blog/            writing                          (day)
-    speed/           Cloudflare speed test (night; widget styles in speed.css)
   fonts.ts           the four families; fonts/ holds Sporting Grotesque + OFL
   api/contact        hardened Resend relay
   api/views          visit counter (server-only Supabase key)
   sitemap.ts robots.ts manifest.ts opengraph-image.tsx icon.png
 content/             site.ts (identity + contact), entries.ts (projects, posts), design.ts (gallery)
-components/          LedName (dot-matrix sign), Nav, Footer, DesignGallery, ContactForm, SpeedTest, …
+components/          LedName (dot-matrix sign), Nav, Footer, DesignGallery, ContactForm, Cursor, WhatsAppButton, …
 lib/guard.ts         rate limit, same-origin check, header-injection guard
 assets/source/       original, full-size images (not served)
 supabase/            locked-down counter schema

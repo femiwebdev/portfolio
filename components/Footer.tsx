@@ -40,8 +40,7 @@ export default function Footer() {
           ))}
         </div>
         <div>
-          <h2 className="foot-h">Site</h2>
-          <Link href="/speed">Test your connection</Link>
+          <h2 className="foot-h">Read</h2>
           <Link href="/blog">Writing</Link>
         </div>
       </div>

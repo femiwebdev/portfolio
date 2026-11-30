@@ -18,8 +18,8 @@ const csp = [
   "media-src 'self'",
   "manifest-src 'self'",
   "worker-src 'none'",
-  // speed test: Cloudflare edge + keyless geo lookup; analytics beacons are same-origin
-  `connect-src 'self' https://speed.cloudflare.com https://aim.cloudflare.com https://get.geojs.io https://va.vercel-scripts.com${turnstile ? ` ${TURNSTILE}` : ''}`,
+  // same-origin APIs + Vercel Analytics (+ Turnstile when enabled); nothing else may be fetched
+  `connect-src 'self' https://va.vercel-scripts.com${turnstile ? ` ${TURNSTILE}` : ''}`,
   `frame-src ${turnstile ? TURNSTILE : "'none'"}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -55,6 +55,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     qualities: [75, 85],
+  },
+  // the old speed-test page is gone; send old links home instead of to a 404
+  async redirects() {
+    return [{ source: '/speed', destination: '/', permanent: true }];
   },
   async headers() {
     return [
