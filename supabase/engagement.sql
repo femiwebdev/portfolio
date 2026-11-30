@@ -1,10 +1,7 @@
 -- Run once in the Supabase SQL editor.
 --
--- Security model: the table has Row Level Security ON with NO policies, and the
--- anon/authenticated roles have no grants. The only thing that can read or write
--- it is the server-side service-role key used by app/api/views/route.ts.
--- (The previous version left RLS off, so anyone holding the public anon key could
--- update or delete the counter straight through the REST API.)
+-- RLS is on with no policies and no grants to anon/authenticated, so only the
+-- server-side service-role key (app/api/views/route.ts) can touch this table.
 
 create table if not exists public.site_counters (
   key text primary key check (char_length(key) <= 64),
