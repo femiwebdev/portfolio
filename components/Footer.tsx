@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { site } from '@/content/site';
 import LiveViews from './LiveViews';
+import Icon from './Icon';
 
 export default function Footer() {
   return (
     <footer className="foot">
       <div className="foot-call">
         <p className="foot-kicker">Got something to build or launch?</p>
-        <a href={`mailto:${site.email}`} className="foot-mail">
+        <a href={`mailto:${site.email}`} className="foot-mail" data-cursor="Write">
           Say hello
         </a>
       </div>
@@ -24,11 +25,16 @@ export default function Footer() {
               {p.display}
             </a>
           ))}
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="foot-social">
+            <Icon name="whatsapp" size={16} />
+            Chat on WhatsApp
+          </a>
         </div>
         <div>
           <h2 className="foot-h">Elsewhere</h2>
           {site.socials.map((s) => (
-            <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer">
+            <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer me" className="foot-social">
+              <Icon name={s.icon} size={16} />
               {s.label}
             </a>
           ))}

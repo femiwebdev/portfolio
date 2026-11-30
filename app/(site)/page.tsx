@@ -51,7 +51,7 @@ export default function HomePage() {
         <dl className="facts-grid">
           <div>
             <dt>Engineering</dt>
-            <dd>TypeScript, React, Next.js, Node, PostgreSQL</dd>
+            <dd>TypeScript, React, Next.js, Node, PostgreSQL, prompt engineering</dd>
           </div>
           <div>
             <dt>Design</dt>
@@ -84,7 +84,7 @@ export default function HomePage() {
         <ul className="built-list">
           {projects.map((p) => (
             <li key={p.slug}>
-              <Link href={`/work/${p.slug}`} className="built-row">
+              <Link href={`/work/${p.slug}`} className="built-row" data-cursor="View">
                 <span className="built-title">{p.title}</span>
                 <span className="built-meta">
                   <span>{p.role}</span>
@@ -118,7 +118,7 @@ export default function HomePage() {
         <ul className="drew-grid">
           {featured.map((d) => (
             <li key={d.slug}>
-              <Link href="/design" className="drew-card">
+              <Link href="/design" className="drew-card" data-cursor="View">
                 <span className={`crop drew-plate${d.contain ? ' drew-plate--contain' : ''}${d.dark ? ' is-dark' : ''}`}>
                   <Image src={d.src} alt={d.alt} width={d.width} height={d.height} sizes="(max-width: 700px) 46vw, 30vw" />
                 </span>

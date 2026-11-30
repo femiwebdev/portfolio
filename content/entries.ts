@@ -29,6 +29,30 @@ export const projects: Project[] = [
     ],
     stack: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Prisma', 'Tailwind', 'Vercel'],
   },
+  {
+    slug: 'softool',
+    n: '02',
+    title: 'Softool',
+    role: 'Product, design + engineering',
+    result: '28 tools, files never uploaded',
+    year: '2026',
+    scope: 'PDF, image, video and developer tools · installable web app · free and commercial editions',
+    eyebrow: 'case study · privacy-first file tools',
+    summary:
+      'Free, open-source PDF and image tools that run entirely in the browser: compress to an exact size, passport photos, merge, sign, protect and more. Files never leave the device.',
+    problem:
+      'Everyday file jobs, like shrinking a PDF under 200 KB for a portal or making a passport photo with a white background, usually mean uploading private documents to a stranger’s server, often behind ads and paywalls.',
+    contribution:
+      'I designed and built both editions. Lite is a static site of plain HTML, CSS, JavaScript and WebAssembly with no server code, so it can be hosted free and works offline once installed. Pro is the self-hosted, white-label edition with server tools; Lite is exported from it by script, so a browser-tool fix is made once. Every tool has its own SEO page plus landing pages for real searches, generated sitemaps and structured data, and browser libraries are pinned and verified against lockfile hashes.',
+    metrics: [
+      { v: '28', l: 'tools in the free Lite edition, all running in the browser' },
+      { v: '31', l: 'tools in the self-hosted Pro edition' },
+      { v: '0', l: 'lines of server code in the live Lite site' },
+      { v: 'MIT', l: 'open-source licence for Lite; Pro is commercial' },
+    ],
+    stack: ['JavaScript', 'WebAssembly', 'pdf-lib', 'PDF.js', 'qpdf', 'ffmpeg.wasm', 'ONNX Runtime Web', 'Alpine.js', 'Tailwind', 'Python', 'FastAPI', 'Docker'],
+    links: [{ label: 'Source code on GitHub', href: 'https://github.com/femiwebdev/softool' }],
+  },
 ];
 
 export const posts: Post[] = [

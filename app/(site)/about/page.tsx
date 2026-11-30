@@ -1,17 +1,20 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Image from 'next/image';
 import ContactForm from '@/components/ContactForm';
+import Icon from '@/components/Icon';
 import { site } from '@/content/site';
 
-export const metadata: Metadata = {
-  title: 'About and contact',
+export const metadata: Metadata = pageMeta({
+  title: "About and contact",
   description:
-    'A software engineer who designs, and a designer who ships. Services, how I work, and how to start a project.',
-  alternates: { canonical: '/about' },
-};
+    "Software engineer who designs, and graphic designer who ships, in Abuja. Services, prompt engineering, FAQ and how to start a project.",
+  path: "/about",
+});
 
 const SERVICES = [
   { h: 'Web design and development', p: 'Responsive sites, web apps and dashboards, designed and shipped by one person in TypeScript, React and Node.' },
+  { h: 'AI features and prompt engineering', p: 'Prompts, structured output and evaluation that make LLM features dependable, built into your product rather than bolted on.' },
   { h: 'Logo and brand identity', p: 'Marks, logotypes, colour and type systems, and the asset pack that keeps them consistent.' },
   { h: 'Social media graphics', p: 'Templated feed and story sets your team can reuse weekly without the look drifting.' },
   { h: 'Flyers and posters', p: 'Print-ready artwork with correct bleed, resolution and colour for local presses.' },
@@ -73,6 +76,10 @@ export default function AboutPage() {
               <dd>TypeScript, React, Next.js, Node, PostgreSQL, APIs</dd>
             </div>
             <div>
+              <dt>AI</dt>
+              <dd>Prompt engineering, LLM features, structured output, evaluation</dd>
+            </div>
+            <div>
               <dt>Design</dt>
               <dd>Brand identity, UX, type, motion, print, photo retouching</dd>
             </div>
@@ -130,6 +137,17 @@ export default function AboutPage() {
                 <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
                   Message on WhatsApp
                 </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Elsewhere</dt>
+              <dd className="social-row">
+                {site.socials.map((s) => (
+                  <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer me" aria-label={s.label}>
+                    <Icon name={s.icon} size={18} />
+                    <span>{s.label}</span>
+                  </a>
+                ))}
               </dd>
             </div>
             <div>

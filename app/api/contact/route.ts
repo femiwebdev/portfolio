@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { clientIp, oneLine, rateLimit, sameOrigin } from '@/lib/guard';
+import { clientIp, isJson, oneLine, rateLimit, readCapped, sameOrigin, turnstileOk } from '@/lib/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,6 +18,7 @@ const fail = (status: number, error: string, headers?: HeadersInit) =>
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return fail(403, 'Requests must come from this site.');
+  if (!isJson(req)) return fail(415, 'The form data could not be read. Refresh the page and try again.');
 
   const limit = rateLimit(`contact:${clientIp(req)}`, 5, 10 * 60_000);
   if (!limit.ok) {
@@ -26,12 +27,13 @@ export async function POST(req: Request) {
     });
   }
 
-  const raw = await req.text();
-  if (raw.length > MAX_BODY) return fail(413, 'That message is too long. Keep it under 5,000 characters.');
+  const raw = await readCapped(req, MAX_BODY);
+  if (raw === null) return fail(413, 'That message is too long. Keep it under 5,000 characters.');
 
   let body: Record<string, unknown>;
   try {
     body = JSON.parse(raw);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('not an object');
   } catch {
     return fail(400, 'The form data could not be read. Refresh the page and try again.');
   }
@@ -46,6 +48,10 @@ export async function POST(req: Request) {
   // Spam traps: a filled honeypot or a sub-3-second submit gets a fake success,
   // so bots learn nothing.
   if (str('website') || elapsed < 3000) return NextResponse.json({ ok: true });
+
+  if (!(await turnstileOk(str('cf-turnstile-response'), clientIp(req)))) {
+    return fail(403, 'Please complete the human check and send again.');
+  }
 
   if (!name || !isEmail(email) || message.length < 10 || message.length > 5000) {
     return fail(422, 'Add your name, a valid email and a message between 10 and 5,000 characters.');

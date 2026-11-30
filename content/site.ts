@@ -15,9 +15,16 @@ export const site = {
     { display: '0901 179 9403', tel: '+2349011799403' },
     { display: '0903 364 2744', tel: '+2349033642744' },
   ],
-  whatsapp: 'https://wa.me/2349011799403',
+  // Opens a WhatsApp chat with this message already typed, so the chatbot on
+  // the number gets a clear first message. Edit the wording here.
+  whatsapp: `https://wa.me/2349011799403?text=${encodeURIComponent(
+    "Hi Femi, I found you through your portfolio and I'd like to talk about a project.",
+  )}`,
   socials: [
-    { label: 'GitHub', href: 'https://github.com/femiwebdev' },
-    { label: 'Instagram', href: 'https://instagram.com/femibuilds.dev' },
+    { label: 'GitHub', href: 'https://github.com/femiwebdev', icon: 'github' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/solomon-olagoroye/', icon: 'linkedin' },
+    { label: 'X', href: 'https://x.com/Femibuilds_dev', icon: 'x' },
+    { label: 'Instagram', href: 'https://www.instagram.com/femibuilds.dev', icon: 'instagram' },
   ],
+  xHandle: '@Femibuilds_dev',
 } as const;

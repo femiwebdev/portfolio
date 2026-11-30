@@ -67,7 +67,7 @@ export default function DesignGallery({
       <ul className="dg-grid">
         {visible.map((p, i) => (
           <li key={p.slug} className="dg-item">
-            <button type="button" className="dg-card" onClick={() => setOpen(i)} aria-label={`Open ${p.title} for ${p.client}`}>
+            <button type="button" className="dg-card" data-cursor="Open" onClick={() => setOpen(i)} aria-label={`Open ${p.title} for ${p.client}`}>
               <span className={`crop dg-plate${p.contain ? ' dg-plate--contain' : ''}${p.dark ? ' dg-plate--dark' : ''}`}>
                 <Image
                   src={p.src}

@@ -1,6 +1,15 @@
 'use client';
 
+import Script from 'next/script';
 import { useRef, useState, type FormEvent } from 'react';
+
+// Optional Cloudflare Turnstile bot check: shown only when a site key is set.
+const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+declare global {
+  interface Window {
+    turnstile?: { reset: (el?: string | HTMLElement) => void };
+  }
+}
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -37,8 +46,10 @@ export default function ContactForm() {
       setStatus('sent');
       setNote('Message sent. I reply within one working day.');
       form.reset();
+      window.turnstile?.reset();
       startedAt.current = Date.now();
     } catch (err) {
+      window.turnstile?.reset();
       setStatus('error');
       setNote(err instanceof Error ? err.message : 'Message not sent. Try again, or email me directly.');
     }
@@ -75,6 +86,12 @@ export default function ContactForm() {
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
+      {TURNSTILE_KEY ? (
+        <>
+          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
+          <div className="cf-turnstile" data-sitekey={TURNSTILE_KEY} data-theme="light" />
+        </>
+      ) : null}
       <span className="cform-status" role="status" aria-live="polite" data-status={status}>
         {status === 'sending' ? 'Sending…' : note}
       </span>

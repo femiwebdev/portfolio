@@ -24,6 +24,8 @@ export interface Project {
   metrics?: { v: string; l: string }[];
   stack?: string[];
   eyebrow?: string;
+  /** public links: live site, source code */
+  links?: { label: string; href: string }[];
 }
 
 export interface Post {

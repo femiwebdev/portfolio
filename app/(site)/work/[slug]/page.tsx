@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getProject, projects } from '@/content/entries';
+import { pageMeta } from '@/lib/seo';
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -10,7 +11,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return { title: 'Case study' };
-  return { title: project.title, description: project.summary, alternates: { canonical: `/work/${project.slug}` } };
+  return pageMeta({
+    title: `${project.title}: case study`,
+    description: project.summary ?? `${project.title}, built by Femi Olagoroye.`,
+    path: `/work/${project.slug}`,
+    type: 'article',
+  });
 }
 
 export default async function CasePage({ params }: PageProps<'/work/[slug]'>) {
@@ -27,6 +33,15 @@ export default async function CasePage({ params }: PageProps<'/work/[slug]'>) {
         {project.eyebrow && <p className="kicker">{project.eyebrow}</p>}
         <h1 className="display-xxl">{project.title}</h1>
         {project.summary && <p className="page-lede">{project.summary}</p>}
+        {project.links?.length ? (
+          <p className="case-links">
+            {project.links.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="sec-link">
+                {l.label}
+              </a>
+            ))}
+          </p>
+        ) : null}
       </header>
 
       <dl className="facts-grid case-facts">

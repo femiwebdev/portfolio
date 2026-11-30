@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import DesignGallery from '@/components/DesignGallery';
 import { categories, designWork, clients } from '@/content/design';
 
-export const metadata: Metadata = {
-  title: 'Graphic design',
+export const metadata: Metadata = pageMeta({
+  title: "Graphic design",
   description:
-    'Brand identities, campaign graphics and print collateral for law firms, consultancies and consumer brands in Nigeria.',
-  alternates: { canonical: '/design' },
-};
+    "Brand identities, campaign graphics and print collateral for law firms, consultancies and consumer brands in Nigeria.",
+  path: "/design",
+});
 
 const PROCESS = [
   { h: 'A short call', p: 'We agree the brief, the deadline and where the work has to live: print, signage, feed or site.' },

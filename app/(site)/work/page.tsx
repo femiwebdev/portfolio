@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { projects } from '@/content/entries';
 import { site } from '@/content/site';
 
-export const metadata: Metadata = {
-  title: 'Engineering work',
-  description: 'Web products built end to end: brand, interface, front end, API and data.',
-  alternates: { canonical: '/work' },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Engineering work",
+  description:
+    "Web products built end to end by Femi Olagoroye: brand, interface, front end, API and data.",
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (
@@ -23,7 +25,7 @@ export default function WorkPage() {
       <ul className="built-list">
         {projects.map((p) => (
           <li key={p.slug}>
-            <Link href={`/work/${p.slug}`} className="built-row">
+            <Link href={`/work/${p.slug}`} className="built-row" data-cursor="View">
               <span className="built-title">{p.title}</span>
               <span className="built-meta">
                 <span>{p.role}</span>

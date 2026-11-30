@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import RichText from '@/components/RichText';
 import { getPost, posts } from '@/content/entries';
 import { site } from '@/content/site';
+import { pageMeta } from '@/lib/seo';
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -12,12 +13,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return { title: 'Writing' };
-  return {
+  return pageMeta({
     title: post.title,
-    description: post.intro,
-    alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { type: 'article', publishedTime: post.publishedAt, authors: [site.name] },
-  };
+    description: post.intro ?? `${post.title}, by Femi Olagoroye.`,
+    path: `/blog/${post.slug}`,
+    type: 'article',
+    publishedTime: post.publishedAt,
+    tags: [post.tag],
+  });
 }
 
 export default async function ArticlePage({ params }: PageProps<'/blog/[slug]'>) {
@@ -26,6 +29,23 @@ export default async function ArticlePage({ params }: PageProps<'/blog/[slug]'>)
 
   return (
     <article className="day page article">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: post.title,
+            description: post.intro,
+            datePublished: post.publishedAt,
+            keywords: post.tag,
+            url: `${site.url}/blog/${post.slug}`,
+            author: { '@id': `${site.url}/#person` },
+            publisher: { '@id': `${site.url}/#person` },
+            mainEntityOfPage: `${site.url}/blog/${post.slug}`,
+          }).replace(/</g, '\\u003c'),
+        }}
+      />
       <Link href="/blog" className="back">
         All writing
       </Link>

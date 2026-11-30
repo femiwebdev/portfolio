@@ -809,6 +809,12 @@ html:has(main > .day:only-child) {
   margin-bottom: clamp(48px, 6vw, 80px);
 }
 
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+
 .case-facts {
   margin-bottom: clamp(64px, 8vw, 120px);
 }
@@ -1448,6 +1454,118 @@ html:has(main > .day:only-child) {
   max-width: 30em;
   color: var(--bone-dim);
   font-size: 19px;
+}
+
+/* ── WhatsApp + social links ───────────────────────────────────────────── */
+.wa {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.4vw, 32px);
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--led);
+  color: var(--night);
+  box-shadow: 0 0 0 1px rgba(5, 6, 5, 0.18), 0 10px 30px -8px rgba(70, 245, 123, 0.7);
+  text-decoration: none;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+}
+
+.wa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(5, 6, 5, 0.18), 0 14px 36px -8px rgba(70, 245, 123, 0.9);
+}
+
+.wa-label {
+  max-width: 0;
+  overflow: hidden;
+  font: 600 15px/1 var(--font-text), sans-serif;
+  white-space: nowrap;
+  transition: max-width 0.35s var(--ease);
+}
+
+.wa:hover .wa-label,
+.wa:focus-visible .wa-label {
+  max-width: 170px;
+}
+
+.foot-social,
+.social-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.social-row {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 10px 20px !important;
+}
+
+/* ── cursor: an LED dot that trails the pointer (after leandropuca.it) ───── */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--led);
+  box-shadow: 0 0 12px var(--led);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition: width 0.35s var(--ease), height 0.35s var(--ease), background 0.25s ease, box-shadow 0.25s ease,
+    opacity 0.2s ease, scale 0.15s ease;
+}
+
+.cursor[data-on='true'] {
+  opacity: 1;
+}
+
+.cursor[data-press='true'] {
+  scale: 0.8;
+}
+
+.cursor span {
+  font: 600 13px/1 var(--font-text), sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cursor[data-big='true'] {
+  width: 88px;
+  height: 88px;
+  background: var(--night);
+  box-shadow: 0 0 0 1px var(--led), 0 0 32px rgba(70, 245, 123, 0.35);
+}
+
+.cursor[data-big='true'] span {
+  color: var(--led);
+  opacity: 1;
+}
+
+.cursor[data-day='true'] {
+  background: var(--ink);
+  box-shadow: none;
+}
+
+.cursor[data-day='true'][data-big='true'] span {
+  color: var(--paper-hi);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
 }
 
 /* ── responsive ─────────────────────────────────────────────────────────── */

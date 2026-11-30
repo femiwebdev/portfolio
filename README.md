@@ -85,33 +85,38 @@ bypasses all database security.
 
 What this version does:
 
-- **Headers** (`next.config.ts`): CSP (`frame-ancestors 'none'`, `object-src 'none'`,
-  `base-uri`/`form-action 'self'`, explicit `connect-src` for the speed test), HSTS
-  with preload, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`,
-  COOP, and no `X-Powered-By`.
-- **Contact API**: same-origin check, 12 KB body cap, length limits, 5 messages per
-  10 minutes per IP, honeypot field, and a time-to-submit trap (bots get a fake
-  success). CR/LF are stripped from anything that reaches an email header, and
-  provider errors go to server logs instead of the browser (the old route echoed
-  Resend's raw response and your env var names).
-- **Visit counter**: the old public server action could be replayed in a loop to
-  inflate the count forever. The old table also had RLS off, so anyone with the
-  public anon key could rewrite it. Now RLS is on with no policies, anon access is
-  revoked, the RPC is executable by `service_role` only, there is no public
-  Supabase key at all, and POSTs are same-origin and rate-limited.
+- **Headers** (`next.config.ts`): deny-by-default CSP (`frame-ancestors 'none'`, `object-src 'none'`,
+  `worker-src 'none'`, `frame-src 'none'`, `base-uri`/`form-action 'self'`, explicit `connect-src`),
+  HSTS with preload, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, COOP, CORP `same-origin`,
+  `Origin-Agent-Cluster`, a locked-down `Permissions-Policy`, `no-store` on every API response, and no `X-Powered-By`.
+- **Contact API**: same-origin check plus Fetch Metadata (`Sec-Fetch-Site`), JSON only (415 otherwise),
+  a streamed 12 KB body cap that stops reading early (413), object-only JSON, length limits, 5 messages
+  per 10 minutes per IP, honeypot and time-to-submit traps (bots get a fake success), CR/LF stripped from
+  anything that reaches an email header, and provider errors kept in server logs.
+- **Optional bot check**: Cloudflare Turnstile. Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and
+  `TURNSTILE_SECRET_KEY` and the form shows a human check, the API verifies it, and the CSP opens
+  only for Cloudflare's challenge origin. Off (and absent from the CSP) when unset.
+- **Visit counter**: RLS on with no policies, anon access revoked, the RPC executable by `service_role`
+  only, no public Supabase key at all, and POSTs are same-origin and rate-limited.
 - **Rendering**: link hrefs in content are allowlisted (no `javascript:`), and JSON-LD escapes `<`.
-- **Git**: `.gitignore` now blocks every `.env*` file except the template.
+- **Supply chain**: CI installs with `npm ci --ignore-scripts`, runs `npm audit`, and every GitHub
+  Action is pinned to a full commit SHA. CodeQL (`security-extended`) scans every push and weekly.
+  Dependabot opens grouped update PRs.
+- **Disclosure**: `SECURITY.md` and `/.well-known/security.txt` tell researchers how to report issues.
+- **Git**: `.gitignore` blocks every `.env*` file except the template; the repository has secret
+  scanning with push protection, Dependabot alerts and security updates, private vulnerability
+  reporting, and a protected `main` branch (no force pushes or deletion).
 
 Next steps, in order of value:
 
-1. **Global rate limits**: the in-memory limiter applies per instance. Add a Vercel
-   Firewall rule (for example 10 requests/min/IP on `/api/contact`) for a hard global limit.
-2. **Bot protection**: put Vercel BotID or Cloudflare Turnstile on the contact form.
+1. **Two-factor authentication** on GitHub, Vercel and your domain registrar. Whoever controls
+   those accounts controls the site; this matters more than anything in the code.
+2. **Global rate limits**: the in-memory limiter applies per instance. Add a Vercel
+   Firewall rule (for example 10 requests/min/IP on `/api/contact`) for a hard global limit,
+   and switch on Turnstile (above).
 3. **Nonce-based CSP**: replace `'unsafe-inline'` scripts with per-request nonces via
    `proxy.ts`. The trade-off is that pages render dynamically; worth it once the site handles anything sensitive.
-4. **Dependabot/Renovate** plus `npm audit` in CI, and secret scanning with push
-   protection on the GitHub repo (it would have blocked the leaked keys).
-5. **Email auth**: SPF, DKIM and DMARC on your sending domain so enquiries don't land in spam.
+4. **Email auth**: SPF, DKIM and DMARC on your sending domain so enquiries don't land in spam.
 
 ## Ideas beyond the brief
 

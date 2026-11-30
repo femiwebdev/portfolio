@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import SpeedTest from '@/components/SpeedTest';
 import './speed.css';
 
-export const metadata: Metadata = {
-  title: 'Speed test',
-  description: 'A Cloudflare-powered read of your connection: latency, download and upload.',
-  alternates: { canonical: '/speed' },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Speed test",
+  description:
+    "Check your connection speed: a Cloudflare-powered read of latency, download and upload.",
+  path: "/speed",
+});
 
 export default function SpeedPage() {
   return (

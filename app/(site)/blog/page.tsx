@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { sortedPosts } from '@/content/entries';
 
-export const metadata: Metadata = {
-  title: 'Writing',
-  description: 'Notes on craft: engineering, design, and the space where they overlap.',
-  alternates: { canonical: '/blog' },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Writing",
+  description:
+    "Notes on craft from Femi Olagoroye: engineering, design, and the space where they overlap.",
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (
@@ -19,7 +21,7 @@ export default function BlogPage() {
       <ul className="posts">
         {sortedPosts().map((p) => (
           <li key={p.slug}>
-            <Link href={`/blog/${p.slug}`} className="post-row">
+            <Link href={`/blog/${p.slug}`} className="post-row" data-cursor="Read">
               <span className="post-title">{p.title}</span>
               <span className="post-meta">
                 <time dateTime={p.publishedAt}>{p.date}</time>

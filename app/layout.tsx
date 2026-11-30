@@ -20,7 +20,23 @@ export const metadata: Metadata = {
     description: site.description,
     locale: 'en_NG',
   },
-  twitter: { card: 'summary_large_image', title: site.title, description: site.description },
+  twitter: {
+    card: 'summary_large_image',
+    title: site.title,
+    description: site.description,
+    creator: site.xHandle,
+    site: site.xHandle,
+  },
+  keywords: [
+    'Femi Olagoroye',
+    'Solomon Olagoroye',
+    'software engineer Abuja',
+    'graphic designer Abuja',
+    'Next.js developer Nigeria',
+    'brand identity designer Nigeria',
+    'prompt engineering',
+    'femibuilds',
+  ],
   robots: { index: true, follow: true },
 };
 

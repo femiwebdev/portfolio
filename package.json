@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "icons": "node scripts/make-icons.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -21,6 +22,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@fontsource/big-shoulders-display": "^5.3.0",
+    "@fontsource/manrope": "^5.3.0",
     "@img/sharp-wasm32": "^0.35.6",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",

@@ -1,5 +1,7 @@
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import Cursor from '@/components/Cursor';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -7,6 +9,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Nav />
       <main id="main">{children}</main>
       <Footer />
+      <WhatsAppButton />
+      <Cursor />
     </>
   );
 }

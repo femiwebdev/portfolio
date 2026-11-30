@@ -1,5 +1,5 @@
-// Converts raw design uploads into web-ready WebP, and derives the portrait,
-// favicon and social assets from the source photo. Re-run after adding work:
+// Converts raw design uploads into web-ready WebP, and derives the portrait
+// images from the source photo. Re-run after adding work:
 //   npm run images
 import sharp from 'sharp';
 import { readdir, mkdir } from 'node:fs/promises';
@@ -32,16 +32,8 @@ for (const f of portraitOnly ? [] : await readdir(path.join(src, 'work'))) {
 const portrait = path.join(src, 'portrait.webp');
 const meta = await sharp(portrait).metadata();
 await sharp(portrait).resize({ width: 1400, withoutEnlargement: true }).webp({ quality: 84 }).toFile(path.join(out, 'me.webp'));
-// face crop for the favicon / apple icon (face sits in the top-centre of the frame)
-const face = {
-  left: Math.round(meta.width * 0.38),
-  top: Math.round(meta.height * 0.02),
-  width: Math.round(meta.width * 0.24),
-  height: Math.round(meta.width * 0.24),
-};
-await sharp(portrait).extract(face).resize(512, 512).png().toFile(path.join(root, 'app/icon.png'));
-await sharp(portrait).extract(face).resize(180, 180).png().toFile(path.join(root, 'app/apple-icon.png'));
-console.log(`me.webp + icons from ${meta.width}x${meta.height}`);
+console.log(`me.webp from ${meta.width}x${meta.height}`);
+// favicons are generated separately from the LED glyph: node scripts/make-icons.mjs
 
 // Night portrait: monochrome, except the green LED light under the sofa, which
 // keeps its colour. It is the one light source the whole site is built around.
