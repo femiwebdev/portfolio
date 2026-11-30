@@ -3,16 +3,14 @@ import path from 'node:path';
 import { ImageResponse } from 'next/og';
 import { site } from '@/content/site';
 
-// Shared Open Graph templates (1200x630). Night cards use Big Shoulders on
-// black with the LED strip; day cards use Sporting Grotesque on paper with
-// crop marks. Fonts load from local files at build time (Satori reads OTF/WOFF).
+// Share-image templates. Satori can't read woff2, hence the .woff/.otf files.
 
 export const ogSize = { width: 1200, height: 630 };
 const LED = '#46f57b';
 
 async function fonts() {
   const [display, paper, prose] = await Promise.all([
-    // literal paths so the build traces only these three files
+    // literal paths, or the build traces the whole project
     readFile(path.join(process.cwd(), 'node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff')),
     readFile(path.join(process.cwd(), 'app/fonts/sporting-grotesque/SportingGrotesque-Regular.otf')),
     readFile(path.join(process.cwd(), 'node_modules/@fontsource/manrope/files/manrope-latin-500-normal.woff')),
@@ -24,7 +22,6 @@ async function fonts() {
   ];
 }
 
-/** Shrink long titles so they always fit the card. */
 const fit = (title: string, big: number, small: number, limit: number) => (title.length > limit ? small : big);
 
 export async function nightCard({ kicker, title, foot }: { kicker: string; title: string; foot: string }) {
@@ -97,7 +94,6 @@ export async function dayCard({ kicker, title, foot }: { kicker: string; title: 
         }}
       >
         <div style={{ position: 'relative', display: 'flex', flex: 1 }}>
-          {/* crop marks that run past the card's corners */}
           <div style={{ position: 'absolute', left: -24, right: -24, top: 0, height: 1, background: mark }} />
           <div style={{ position: 'absolute', left: -24, right: -24, bottom: 0, height: 1, background: mark }} />
           <div style={{ position: 'absolute', top: -24, bottom: -24, left: 0, width: 1, background: mark }} />

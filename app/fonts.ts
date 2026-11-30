@@ -1,12 +1,10 @@
 import { Big_Shoulders, Familjen_Grotesk, Manrope } from 'next/font/google';
 import localFont from 'next/font/local';
 
-// Two type systems, one per light condition. All four families are SIL OFL
-// and self-hosted at build time: no request leaves the site for fonts.
+// Night pages: Big Shoulders + Familjen Grotesk. Day pages: Sporting Grotesque + Manrope.
 
-// Night (engineering): tall condensed display + a warm grotesk for reading.
-// Google now ships Big Shoulders Display as the opsz=72 end of one variable
-// family; globals.css pins 'opsz' 72 so every size uses the Display cut.
+// Big Shoulders Display is now the opsz=72 end of one variable family;
+// globals.css pins opsz 72 so we always get the Display cut.
 export const bigShoulders = Big_Shoulders({
   subsets: ['latin'],
   weight: 'variable',
@@ -23,7 +21,6 @@ export const familjen = Familjen_Grotesk({
   variable: '--font-text',
 });
 
-// Day (design): Velvetyne's Sporting Grotesque for headings, Manrope for prose.
 export const sporting = localFont({
   src: [
     { path: './fonts/sporting-grotesque/SportingGrotesque-Regular.otf', weight: '400', style: 'normal' },

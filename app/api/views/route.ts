@@ -5,11 +5,8 @@ export const dynamic = 'force-dynamic';
 
 const KEY = 'site_total_views';
 
-/**
- * Site-wide visit counter backed by a locked-down Supabase table. Talks to
- * PostgREST directly with the server-only key, so no Supabase SDK ships and no
- * public key exists. Fails soft to `{ views: null }` when not configured.
- */
+// Plain PostgREST calls with the service key: no SDK, no public key.
+// Returns null (and the footer shows nothing) when Supabase isn't set up.
 async function supabase(path: string, init?: RequestInit) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -38,8 +35,6 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  // Only count same-site page views, and at most 30 per IP per hour — the old
-  // server action could be replayed in a loop to inflate the number forever.
   if (!sameOrigin(req)) return reply(null);
   if (!rateLimit(`views:${clientIp(req)}`, 30, 60 * 60_000).ok) return GET();
   try {

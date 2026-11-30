@@ -1,11 +1,10 @@
 import type { DesignPiece, DesignCategory } from './types';
 
-// Graphic design work, ported from the old one-page site. Images are generated
-// into /public/design by `npm run images` from assets/source/work.
-export const categories: { key: DesignCategory; label: string; blurb: string }[] = [
-  { key: 'identity', label: 'Brand identity', blurb: 'Marks and logotypes' },
-  { key: 'campaigns', label: 'Campaigns & social', blurb: 'Posters, flyers, feed graphics' },
-  { key: 'collateral', label: 'Collateral & art direction', blurb: 'Merchandise, retouching' },
+// Images come from assets/source/work via `npm run images`.
+export const categories: { key: DesignCategory; label: string }[] = [
+  { key: 'identity', label: 'Brand identity' },
+  { key: 'campaigns', label: 'Campaigns & social' },
+  { key: 'collateral', label: 'Collateral & art direction' },
 ];
 
 const d = (p: Omit<DesignPiece, 'src'> & { file: string }): DesignPiece => {

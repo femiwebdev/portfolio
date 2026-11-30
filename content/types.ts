@@ -24,7 +24,6 @@ export interface Project {
   metrics?: { v: string; l: string }[];
   stack?: string[];
   eyebrow?: string;
-  /** public links: live site, source code */
   links?: { label: string; href: string }[];
 }
 
@@ -51,7 +50,7 @@ export interface DesignPiece {
   note: string;
   alt: string;
   category: DesignCategory;
-  /** logos on transparent grounds sit "contained" on a mat instead of cropped */
+  /** logos: show whole on a mat instead of cropping */
   contain?: boolean;
   dark?: boolean;
 }

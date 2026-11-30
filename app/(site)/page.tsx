@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import BuiltList from '@/components/BuiltList';
 import LedName from '@/components/LedName';
-import { projects } from '@/content/entries';
 import { designWork, clients } from '@/content/design';
 import { site } from '@/content/site';
 
@@ -12,7 +12,6 @@ const featured = ['democracy-day', 'titans-chamber', 'girls-night', 'ovip-2026',
 export default function HomePage() {
   return (
     <>
-      {/* ── night ─────────────────────────────────────────────── */}
       <section className="night hero">
         <h1 className="sr-only">
           {site.name}, software engineer and graphic designer in {site.location}
@@ -81,33 +80,11 @@ export default function HomePage() {
             All engineering work
           </Link>
         </div>
-        <ul className="built-list">
-          {projects.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/work/${p.slug}`} className="built-row" data-cursor="View">
-                <span className="built-title">{p.title}</span>
-                <span className="built-meta">
-                  <span>{p.role}</span>
-                  <span>{p.year}</span>
-                  <span className="built-result">{p.result}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="built-note">
-          More case studies are being written up. The code lives on{' '}
-          <a href={site.socials[0].href} target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>{' '}
-          in the meantime.
-        </p>
+        <BuiltList />
       </section>
 
-      {/* ── the LED strip is the horizon between night and day ─── */}
       <div className="horizon" aria-hidden="true" />
 
-      {/* ── day ───────────────────────────────────────────────── */}
       <section className="day drew">
         <div className="sec-head">
           <h2 className="paper-xl">Things I drew</h2>
@@ -132,7 +109,7 @@ export default function HomePage() {
         </ul>
         <div className="colophon">
           <h3 className="colophon-h">Drawn for</h3>
-          {/* Sporting Grotesque's ampersand reads as an X at this size */}
+          {/* Sporting Grotesque's & looks like an X */}
           <p>{clients.map((c) => c.replace(/ & /g, ' and ')).join(' / ')}</p>
         </div>
       </section>

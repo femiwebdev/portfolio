@@ -11,9 +11,7 @@ const LINKS = [
   { href: '/blog', label: 'Writing' },
 ];
 
-// Fixed, and drawn with mix-blend-mode: difference so the same bone-coloured
-// bar reads on the black night pages and on the grey paper ones. It slides
-// away while you read downwards and returns as soon as you scroll up.
+// mix-blend-mode: difference keeps one nav readable on both black and paper.
 export default function Nav() {
   const pathname = usePathname();
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);

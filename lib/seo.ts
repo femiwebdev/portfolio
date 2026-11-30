@@ -1,13 +1,8 @@
 import type { Metadata } from 'next';
 import { site } from '@/content/site';
 
-/**
- * Complete metadata for one page. Next merges metadata shallowly, so a page
- * that sets `openGraph` or `twitter` replaces the root's object entirely; this
- * helper always fills every field (title, description, canonical URL, site
- * name, locale, type, creator) so link previews never fall back to the home
- * page's text. Share images come from the nearest `opengraph-image` file.
- */
+// Next merges metadata shallowly: a page that sets openGraph replaces the root's
+// whole openGraph object. So every page gets the full set, never a partial one.
 export function pageMeta({
   title,
   description,

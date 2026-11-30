@@ -1,8 +1,5 @@
-// Generates the favicon set from one LED "F" (the 5x7 dot-matrix glyph used by
-// the site's LED sign): app/icon.svg (modern browsers), app/apple-icon.png
-// (180px, iOS home screen), app/favicon.ico (32px + 16px PNGs in an ICO) and
-// public/icon-192.png + icon-512.png for the web app manifest.
-//   node scripts/make-icons.mjs
+// npm run icons: favicon.ico, icon.svg, apple-icon.png and the manifest icons,
+// all drawn from the LED sign's "F".
 import sharp from 'sharp';
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -11,7 +8,6 @@ const root = path.resolve(import.meta.dirname, '..');
 const F = ['11111', '10000', '10000', '11110', '10000', '10000', '10000'];
 
 function svg({ pad = 7, glow = true } = {}) {
-  // 5x7 grid in a 64x64 square; dots sized so the glyph stays readable at 16px
   const pitch = 7;
   const r = 3.1;
   const w = 5 * pitch;
@@ -36,12 +32,12 @@ function svg({ pad = 7, glow = true } = {}) {
 
 await writeFile(path.join(root, 'app/icon.svg'), svg());
 await sharp(Buffer.from(svg({ pad: 0 }))).resize(180, 180).png().toFile(path.join(root, 'app/apple-icon.png'));
-// web app manifest icons (square, no rounded corners: platforms apply their own mask)
+// no rounded corners: the OS applies its own mask
 for (const s of [192, 512]) {
   await sharp(Buffer.from(svg({ pad: 0 }))).resize(s, s).png().toFile(path.join(root, `public/icon-${s}.png`));
 }
 
-// ICO container holding PNG images (supported by every current browser)
+// .ico is just a header plus PNGs
 const sizes = [32, 16];
 const pngs = await Promise.all(sizes.map((s) => sharp(Buffer.from(svg({ glow: false }))).resize(s, s).png().toBuffer()));
 const header = Buffer.alloc(6);

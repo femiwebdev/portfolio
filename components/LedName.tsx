@@ -1,7 +1,4 @@
-// A 5×7 LED dot-matrix sign, rendered as static SVG on the server. Every cell
-// of the panel is drawn; lit cells glow in the green of the LED strip under
-// the sofa in the portrait. On load the columns light left to right once,
-// pure CSS (see .led in globals.css), and reduced motion shows it lit at once.
+// 5x7 dot-matrix sign, rendered on the server. The boot-up flicker is CSS (.led--boot).
 
 const GLYPHS: Record<string, string[]> = {
   A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
@@ -43,10 +40,9 @@ const GLYPHS: Record<string, string[]> = {
   ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
 };
 
-export const PITCH = 10; // distance between dot centres in SVG units
+const PITCH = 10; // distance between dot centres
 export const R = 3.6;
 
-/** Lay out a string on the 5×7 grid: lit and unlit cell centres, plus the panel size. */
 export function ledCells(text: string) {
   const chars = text.toUpperCase().split('');
   const cols = chars.length * 6 - 1; // 5 columns per glyph + 1 gap
@@ -75,7 +71,6 @@ export default function LedName({
   animate = true,
 }: {
   text: string;
-  /** accessible text; defaults to `text` */
   label?: string;
   className?: string;
   animate?: boolean;

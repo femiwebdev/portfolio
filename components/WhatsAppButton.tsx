@@ -1,8 +1,6 @@
 import { site } from '@/content/site';
 import Icon from './Icon';
 
-// Floating WhatsApp button. Opens a chat with the message from content/site.ts
-// already typed, which hands the visitor straight to the chatbot on the number.
 export default function WhatsAppButton() {
   return (
     <a

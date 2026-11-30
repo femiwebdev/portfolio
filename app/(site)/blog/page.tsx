@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { sortedPosts } from '@/content/entries';
+import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: "Writing",
-  description:
-    "Notes on craft from Femi Olagoroye: engineering, design, and the space where they overlap.",
-  path: "/blog",
+  title: 'Writing',
+  description: 'Notes on craft from Femi Olagoroye: engineering, design, and the space where they overlap.',
+  path: '/blog',
 });
 
 export default function BlogPage() {

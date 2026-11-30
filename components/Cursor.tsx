@@ -2,13 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
-/**
- * A small LED dot that trails the pointer. Over anything marked
- * `data-cursor="Label"` it grows into a disc carrying that label. On the paper
- * (day) sections it switches from glowing green to ink so it stays visible.
- * Mouse and pen only: hidden on touch screens and when reduced motion is set.
- * Positions are written straight to the element on a rAF loop, never to React state.
- */
+// Trailing dot that grows into a labelled disc over [data-cursor] elements.
+// Position is written to the DOM on rAF, not React state, to avoid re-renders.
 export default function Cursor() {
   const ref = useRef<HTMLDivElement>(null);
 

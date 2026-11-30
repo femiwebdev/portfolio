@@ -45,8 +45,7 @@ export async function POST(req: Request) {
   const kind = KINDS.has(str('kind')) ? str('kind') : 'Something else';
   const elapsed = typeof body.elapsed === 'number' ? body.elapsed : 0;
 
-  // Spam traps: a filled honeypot or a sub-3-second submit gets a fake success,
-  // so bots learn nothing.
+  // bots get a fake success so they learn nothing
   if (str('website') || elapsed < 3000) return NextResponse.json({ ok: true });
 
   if (!(await turnstileOk(str('cf-turnstile-response'), clientIp(req)))) {
@@ -79,7 +78,6 @@ export async function POST(req: Request) {
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) {
-      // provider detail stays in server logs, never in the response
       console.error('[contact] provider rejected message', res.status, await res.text());
       return fail(502, 'Message not sent. Try again, or email me directly.');
     }

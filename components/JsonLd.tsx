@@ -1,7 +1,5 @@
 import { site } from '@/content/site';
 
-// Person + WebSite structured data so search engines can connect the name,
-// photo, roles and profiles. `<` is escaped so content can't close the tag.
 export default function JsonLd() {
   const data = {
     '@context': 'https://schema.org',
@@ -26,6 +24,7 @@ export default function JsonLd() {
   return (
     <script
       type="application/ld+json"
+      // escape < so no value can close the script tag
       dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
     />
   );

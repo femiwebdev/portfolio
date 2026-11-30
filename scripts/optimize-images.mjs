@@ -1,6 +1,5 @@
-// Converts raw design uploads into web-ready WebP, and derives the portrait
-// images from the source photo. Re-run after adding work:
-//   npm run images
+// npm run images                design work + portraits
+// npm run images -- --portrait  portraits only
 import sharp from 'sharp';
 import { readdir, mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -14,7 +13,6 @@ const slug = (f) =>
 
 await mkdir(path.join(out, 'design'), { recursive: true });
 
-// `npm run images -- --portrait` skips the design batch (originals may live elsewhere)
 const portraitOnly = process.argv.includes('--portrait');
 
 for (const f of portraitOnly ? [] : await readdir(path.join(src, 'work'))) {
@@ -33,10 +31,8 @@ const portrait = path.join(src, 'portrait.webp');
 const meta = await sharp(portrait).metadata();
 await sharp(portrait).resize({ width: 1400, withoutEnlargement: true }).webp({ quality: 84 }).toFile(path.join(out, 'me.webp'));
 console.log(`me.webp from ${meta.width}x${meta.height}`);
-// favicons are generated separately from the LED glyph: node scripts/make-icons.mjs
 
-// Night portrait: monochrome, except the green LED light under the sofa, which
-// keeps its colour. It is the one light source the whole site is built around.
+// Night portrait: black and white, but the green LED under the sofa keeps its colour.
 {
   const { data, info } = await sharp(portrait)
     .resize({ width: 1600, withoutEnlargement: true })
@@ -46,10 +42,9 @@ console.log(`me.webp from ${meta.width}x${meta.height}`);
   const px = Buffer.alloc(data.length);
   for (let i = 0; i < data.length; i += 3) {
     const r = data[i], g = data[i + 1], b = data[i + 2];
-    // slightly lifted, contrasty luminance
     let l = 0.3 * r + 0.59 * g + 0.11 * b;
     l = Math.max(0, Math.min(255, (l - 128) * 1.18 + 122));
-    // how much this pixel is "LED green": green clearly above red and blue
+    // 0..1: how far green beats red and blue
     const green = Math.max(0, Math.min(1, (g - Math.max(r, b) - 18) / 60));
     px[i] = Math.round(l * (1 - green) + r * green);
     px[i + 1] = Math.round(l * (1 - green) + Math.min(255, g * 1.08) * green);

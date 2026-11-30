@@ -3,11 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
-/**
- * Footer view counter. Runs client-side against /api/views so every page can
- * stay statically rendered (the old footer read Supabase on the server, which
- * made the whole site dynamic). Each path counts once per browser session.
- */
+// Fetched in the browser so pages stay static. Counts each path once per session.
 export default function LiveViews() {
   const pathname = usePathname();
   const [views, setViews] = useState<number | null>(null);
@@ -19,7 +15,7 @@ export default function LiveViews() {
       seen = Boolean(sessionStorage.getItem(key));
       if (!seen) sessionStorage.setItem(key, '1');
     } catch {
-      seen = true; // storage blocked: read only, never inflate
+      seen = true; // storage blocked: only read, never count
     }
 
     const ctrl = new AbortController();

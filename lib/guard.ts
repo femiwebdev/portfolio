@@ -1,11 +1,5 @@
-// Small request guards shared by the API routes.
-
-/**
- * Best-effort fixed-window rate limiter, held in memory. On Vercel Fluid
- * Compute instances are reused across requests, so this stops a single client
- * hammering one instance — but it is per-instance, not global. For a hard,
- * global limit add a Vercel Firewall rate-limit rule on /api/* (see README).
- */
+// In-memory and per instance, so it's a speed bump, not a wall.
+// A Vercel Firewall rule is the real global limit.
 const buckets = new Map<string, { count: number; resetAt: number }>();
 
 export function rateLimit(key: string, limit: number, windowMs: number) {
@@ -27,10 +21,6 @@ export function clientIp(req: Request) {
   return (fwd?.split(',')[0] ?? req.headers.get('x-real-ip') ?? 'unknown').trim();
 }
 
-/**
- * Reject cross-site POSTs: the Origin must match the host serving the API, and
- * browsers that send Fetch Metadata must not label the request cross-site.
- */
 export function sameOrigin(req: Request) {
   const site = req.headers.get('sec-fetch-site');
   if (site && site !== 'same-origin') return false;
@@ -43,47 +33,33 @@ export function sameOrigin(req: Request) {
   }
 }
 
-/** Strip control characters (CR/LF in particular) so input can't forge headers. */
+// CR/LF in a name or email could forge extra email headers.
 export const oneLine = (s: string) => s.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
 
 export const isJson = (req: Request) =>
   (req.headers.get('content-type') ?? '').toLowerCase().startsWith('application/json');
 
-/**
- * Read a request body with a hard byte cap. Stops reading (and returns null)
- * as soon as the cap is passed, so an oversized or endless body can't tie up
- * memory. A declared Content-Length over the cap is refused before reading.
- */
+// Returns null once the body passes `max` bytes. Reads the stream instead of
+// req.text() so a huge or endless body is cut off early.
 export async function readCapped(req: Request, max: number): Promise<string | null> {
-  const declared = Number(req.headers.get('content-length') ?? 0);
-  if (declared > max) return null;
+  if (Number(req.headers.get('content-length') ?? 0) > max) return null;
   if (!req.body) return '';
+
   const reader = req.body.getReader();
   const chunks: Uint8Array[] = [];
   let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
+  for (let r = await reader.read(); !r.done; r = await reader.read()) {
+    size += r.value.byteLength;
     if (size > max) {
       await reader.cancel();
       return null;
     }
-    chunks.push(value);
+    chunks.push(r.value);
   }
-  const buf = new Uint8Array(size);
-  let off = 0;
-  for (const c of chunks) {
-    buf.set(c, off);
-    off += c.byteLength;
-  }
-  return new TextDecoder().decode(buf);
+  return Buffer.concat(chunks).toString('utf8');
 }
 
-/**
- * Cloudflare Turnstile check. Returns true when Turnstile is not configured
- * (TURNSTILE_SECRET_KEY unset), so the form keeps working without it.
- */
+// Passes when Turnstile isn't configured, so the form works without it.
 export async function turnstileOk(token: string, ip: string): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) return true;

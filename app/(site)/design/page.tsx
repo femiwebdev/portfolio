@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import DesignGallery from '@/components/DesignGallery';
 import { categories, designWork, clients } from '@/content/design';
+import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: "Graphic design",
+  title: 'Graphic design',
   description:
-    "Brand identities, campaign graphics and print collateral for law firms, consultancies and consumer brands in Nigeria.",
-  path: "/design",
+    'Brand identities, campaign graphics and print collateral for law firms, consultancies and consumer brands in Nigeria.',
+  path: '/design',
 });
 
 const PROCESS = [

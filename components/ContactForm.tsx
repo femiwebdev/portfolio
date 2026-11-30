@@ -3,7 +3,6 @@
 import Script from 'next/script';
 import { useRef, useState, type FormEvent } from 'react';
 
-// Optional Cloudflare Turnstile bot check: shown only when a site key is set.
 const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 declare global {
   interface Window {
@@ -18,7 +17,7 @@ const LIMITS = { name: 100, email: 254, message: 5000 };
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [note, setNote] = useState('');
-  // time-to-submit check: bots post instantly, people don't
+  // bots submit instantly; people take a few seconds
   const startedAt = useRef(Date.now());
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -79,7 +78,7 @@ export default function ContactForm() {
         <span>Brief, deadline and budget</span>
         <textarea name="message" rows={4} required minLength={10} maxLength={LIMITS.message} />
       </label>
-      {/* honeypot: hidden from people and screen readers, irresistible to bots */}
+      {/* honeypot */}
       <div className="cform-hp" aria-hidden="true">
         <label>
           Company website

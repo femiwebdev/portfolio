@@ -49,8 +49,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // suppressHydrationWarning: extensions (Grammarly etc.) inject attributes on
-    // <html>/<body> before hydration; this only silences those two elements.
+    // browser extensions add attributes to html/body before hydration
     <html lang="en" className={fontVars} suppressHydrationWarning>
       <body suppressHydrationWarning>
         <a href="#main" className="skip-link">

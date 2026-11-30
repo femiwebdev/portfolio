@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/lib/seo';
 import Image from 'next/image';
 import ContactForm from '@/components/ContactForm';
 import Icon from '@/components/Icon';
 import { site } from '@/content/site';
+import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
-  title: "About and contact",
+  title: 'About and contact',
   description:
-    "Software engineer who designs, and graphic designer who ships, in Abuja. Services, prompt engineering, FAQ and how to start a project.",
-  path: "/about",
+    'Software engineer who designs, and graphic designer who ships, in Abuja. Services, prompt engineering, FAQ and how to start a project.',
+  path: '/about',
 });
 
 const SERVICES = [

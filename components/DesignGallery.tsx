@@ -11,7 +11,7 @@ export default function DesignGallery({
   categories,
 }: {
   work: DesignPiece[];
-  categories: { key: DesignCategory; label: string; blurb: string }[];
+  categories: { key: DesignCategory; label: string }[];
 }) {
   const [filter, setFilter] = useState<Filter>('all');
   const [open, setOpen] = useState<number | null>(null);

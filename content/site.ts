@@ -1,10 +1,6 @@
-// One place for identity + contact details. The two old sites disagreed
-// (oluwafemi.dev vs femibuilds.dev, two different emails) — edit here and every
-// page, the metadata, sitemap and structured data follow.
+// Contact details used everywhere: pages, metadata, sitemap, structured data.
 export const site = {
   name: 'Solomon Olagoroye Oluwafemi',
-  shortName: 'Olagoroye',
-  brand: 'femibuilds',
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://femibuilds.dev').replace(/\/$/, ''),
   title: 'Solomon Olagoroye Oluwafemi — software engineer & graphic designer',
   description:
@@ -15,8 +11,7 @@ export const site = {
     { display: '0901 179 9403', tel: '+2349011799403' },
     { display: '0903 364 2744', tel: '+2349033642744' },
   ],
-  // Opens a WhatsApp chat with this message already typed, so the chatbot on
-  // the number gets a clear first message. Edit the wording here.
+  // pre-typed first message for the WhatsApp chatbot
   whatsapp: `https://wa.me/2349011799403?text=${encodeURIComponent(
     "Hi Femi, I found you through your portfolio and I'd like to talk about a project.",
   )}`,

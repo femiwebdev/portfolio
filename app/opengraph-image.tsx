@@ -6,8 +6,6 @@ export const alt = `${site.name}: software engineer and graphic designer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-// Social preview: the LED name sign from the home page, on black, with the
-// green strip of light along the bottom.
 export default function OpengraphImage() {
   const { lit, off, w, h } = ledCells('Olagoroye');
   const scale = 1056 / w;
