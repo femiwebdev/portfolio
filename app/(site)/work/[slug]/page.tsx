@@ -1,9 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import KineticHeadline from '@/components/KineticHeadline';
-import Reveal from '@/components/Reveal';
-import Doors from '@/components/Doors';
 import { getProject, projects } from '@/content/entries';
 
 export function generateStaticParams() {
@@ -20,102 +17,95 @@ export default async function CasePage({ params }: PageProps<'/work/[slug]'>) {
   const project = getProject((await params).slug);
   if (!project) notFound();
 
-  const hasFull = Boolean(project.problem || project.metrics?.length);
-
   return (
-    <>
-      <section className="page-enter case-stage">
-        <Link href="/work" className="back-link">
-          All work
-        </Link>
+    <article className="night page case">
+      <Link href="/work" className="back">
+        All engineering work
+      </Link>
 
-        <div className="eyebrow case-eyebrow">{project.eyebrow ?? 'case study'}</div>
+      <header className="case-head">
+        {project.eyebrow && <p className="kicker">{project.eyebrow}</p>}
+        <h1 className="display-xxl">{project.title}</h1>
+        {project.summary && <p className="page-lede">{project.summary}</p>}
+      </header>
 
-        <KineticHeadline variant="case">{project.title}</KineticHeadline>
-
-        {project.summary && <p className="case-summary">{project.summary}</p>}
-
-        <div className="case-meta-row">
-          {project.role && <Meta label="role" value={project.role} />}
-          {project.year && <Meta label="year" value={project.year} />}
-          {project.scope && <Meta label="scope" value={project.scope} />}
-        </div>
-
-        {hasFull && (
-          <>
-            <div className="case-cols">
-              {project.problem && <Column heading="The problem" body={project.problem} />}
-              {project.contribution && <Column heading="My role" body={project.contribution} />}
-            </div>
-
-            {project.screens?.length ? (
-              <>
-                <h2 className="case-section-h">The work</h2>
-                <Reveal className="case-screens">
-                  {project.screens.map((s, i) => (
-                    <div key={i} className="mono case-screen">
-                      {s}
-                    </div>
-                  ))}
-                </Reveal>
-              </>
-            ) : null}
-
-            {project.metrics?.length ? (
-              <>
-                <h2 className="case-section-h">The outcome</h2>
-                <div className="case-metrics">
-                  {project.metrics.map((m, i) => (
-                    <Reveal key={i} className="case-metric">
-                      <div className="case-metric-v">{m.v}</div>
-                      <div className="case-metric-l">{m.l}</div>
-                    </Reveal>
-                  ))}
-                </div>
-              </>
-            ) : null}
-          </>
+      <dl className="facts-grid case-facts">
+        {project.role && (
+          <div>
+            <dt>Role</dt>
+            <dd>{project.role}</dd>
+          </div>
         )}
-
+        {project.year && (
+          <div>
+            <dt>Year</dt>
+            <dd>{project.year}</dd>
+          </div>
+        )}
+        {project.scope && (
+          <div>
+            <dt>Scope</dt>
+            <dd>{project.scope}</dd>
+          </div>
+        )}
         {project.stack?.length ? (
-          <>
-            <h2 className="case-built-h">Built with</h2>
-            <div className="case-stack">
-              {project.stack.map((t) => (
-                <span key={t} className="mono case-tag">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </>
+          <div>
+            <dt>Built with</dt>
+            <dd>{project.stack.join(', ')}</dd>
+          </div>
         ) : null}
+      </dl>
 
-        <Reveal className="case-cta">
-          <div className="case-cta-h">Got something to build?</div>
-          <Link href="/about#contact" className="btn-solid">
-            Start a project
-          </Link>
-        </Reveal>
-      </section>
-      <Doors />
-    </>
-  );
-}
+      {(project.problem || project.contribution) && (
+        <div className="case-cols">
+          {project.problem && (
+            <section>
+              <h2 className="display-m">The problem</h2>
+              <p>{project.problem}</p>
+            </section>
+          )}
+          {project.contribution && (
+            <section>
+              <h2 className="display-m">What I did</h2>
+              <p>{project.contribution}</p>
+            </section>
+          )}
+        </div>
+      )}
 
-function Meta({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <div className="mono case-meta-label">{label}</div>
-      {value}
-    </div>
-  );
-}
+      {project.screens?.length ? (
+        <section className="case-block">
+          <h2 className="display-l">The work</h2>
+          <div className="case-screens">
+            {project.screens.map((s) => (
+              <div key={s} className="case-screen">
+                <span>{s}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
-function Column({ heading, body }: { heading: string; body: string }) {
-  return (
-    <div>
-      <h2 className="case-col-h">{heading}</h2>
-      <p className="case-col-p">{body}</p>
-    </div>
+      {project.metrics?.length ? (
+        <section className="case-block">
+          <h2 className="display-l">The outcome</h2>
+          <dl className="metrics">
+            {project.metrics.map((m) => (
+              <div key={m.l}>
+                <dt>{m.l}</dt>
+                <dd>{m.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
+
+      <div className="case-cta">
+        <p className="display-l">Got something to build?</p>
+        <Link href="/about#contact" className="btn">
+          Start a project
+        </Link>
+      </div>
+    </article>
   );
 }

@@ -1,0 +1,418 @@
+/* Speed test widget. Ported from the previous design; re-coloured for the night palette. */
+.speed-scope {
+  font-size: 12px;
+  --bone: var(--paper-hi);
+  --mint: var(--led);
+  --mint-bright: #8dffb0;
+  --coral: #ff6a4d;
+  --font-jetbrains: var(--font-text);
+  --font-roboto-flex: var(--font-display);
+}
+.speed-scope .btn-solid {
+  display: inline-flex; align-items: center; gap: .6em;
+  font: 600 15px/1 var(--font-text); padding: 14px 22px; border-radius: 999px;
+  background: var(--led); color: var(--night); border: 0; cursor: pointer;
+}
+.speed-scope .btn-solid:disabled { opacity: .5; cursor: progress; }
+.speed-intro {
+  max-width: 46ch;
+  margin: 22px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: rgba(242, 237, 227, 0.62);
+}
+.speed-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: center;
+  margin-top: 46px;
+}
+.gauge {
+  position: relative;
+  flex: 0 0 auto;
+  width: 300px;
+  height: 300px;
+  max-width: 72vw;
+}
+.gauge svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.gauge-val {
+  font-family: var(--font-roboto-flex), sans-serif;
+  font-size: 4.4em;
+  line-height: 1;
+  font-variation-settings: 'wght' calc(420 + var(--spdp, 0) * 520), 'wdth' 64;
+  color: var(--bone);
+}
+.gauge-unit {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--mint-bright);
+  margin-top: 6px;
+}
+.speed-panel {
+  flex: 1 1 320px;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.speed-stats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.speed-stat {
+  flex: 1 1 120px;
+  padding-top: 12px;
+}
+.speed-stat--down {
+  border-top: 2px solid var(--mint);
+}
+.speed-stat--up {
+  border-top: 2px solid var(--mint-bright);
+}
+.speed-stat--ping {
+  border-top: 2px solid var(--coral);
+}
+.speed-stat-label {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  color: rgba(242, 237, 227, 0.5);
+  margin-bottom: 8px;
+}
+.speed-stat-val {
+  font-family: var(--font-roboto-flex), sans-serif;
+  font-size: 2.1em;
+  line-height: 1;
+  font-variation-settings: 'wght' 760, 'wdth' 70;
+  color: var(--bone);
+}
+.speed-stat-val small {
+  font-size: 0.4em;
+  color: rgba(242, 237, 227, 0.5);
+  font-family: var(--font-jetbrains), monospace;
+}
+.speed-bar {
+  height: 3px;
+  border-radius: 2px;
+  margin-top: 8px;
+  background: rgba(242, 237, 227, 0.12);
+  overflow: hidden;
+}
+.speed-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--mint), var(--mint-bright) 45%, var(--coral));
+  transition: width 0.12s linear;
+}
+.speed-ring-fill {
+  transition: stroke-dasharray 0.12s linear;
+}
+.speed-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+.speed-phase {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(242, 237, 227, 0.45);
+}
+.speed-status {
+  font-size: 13px;
+  color: rgba(242, 237, 227, 0.5);
+  margin: 4px 0 0;
+  font-family: var(--font-jetbrains), monospace;
+}
+
+/* ── speed test: result report (Ookla-style breakdown) ───────────────────── */
+.speed-report {
+  margin-top: 42px;
+  padding: 28px;
+  border: 1px solid rgba(242, 237, 227, 0.14);
+  border-radius: 20px;
+  background: rgba(7, 9, 10, 0.4);
+  animation: risein 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.speed-report-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.speed-report-metric-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 237, 227, 0.6);
+}
+.speed-report-metric-head em {
+  font-style: normal;
+  letter-spacing: 0.1em;
+  opacity: 0.55;
+}
+.speed-report-metric--down .speed-report-arrow {
+  color: var(--mint);
+}
+.speed-report-metric--up .speed-report-arrow {
+  color: var(--mint-bright);
+}
+.speed-report-metric-val {
+  margin-top: 6px;
+  font-family: var(--font-roboto-flex), sans-serif;
+  font-size: 3.6em;
+  line-height: 1;
+  font-variation-settings: 'wght' 560, 'wdth' 78;
+  color: var(--bone);
+}
+.speed-report-ping {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(242, 237, 227, 0.1);
+}
+.speed-report-ping-label {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 237, 227, 0.6);
+}
+.speed-report-ping-label em {
+  font-style: normal;
+  opacity: 0.55;
+}
+.speed-report-ping-item {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.speed-report-ping-num {
+  font-family: var(--font-roboto-flex), sans-serif;
+  font-size: 1.6em;
+  line-height: 1;
+  font-variation-settings: 'wght' 620, 'wdth' 76;
+  color: var(--bone);
+}
+.speed-report-ping-cap {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(242, 237, 227, 0.45);
+}
+.speed-report-ping-item--idle .speed-report-ping-cap {
+  color: var(--coral);
+}
+.speed-report-ping-item--down .speed-report-ping-cap {
+  color: var(--mint);
+}
+.speed-report-ping-item--up .speed-report-ping-cap {
+  color: var(--mint-bright);
+}
+.speed-report-explain {
+  max-width: 64ch;
+  margin: 18px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(242, 237, 227, 0.55);
+}
+.speed-report-explain strong {
+  font-weight: 600;
+  color: rgba(242, 237, 227, 0.82);
+}
+.speed-report-info {
+  margin: 24px 0 0;
+  display: grid;
+  gap: 0;
+}
+.speed-report-info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-top: 1px solid rgba(242, 237, 227, 0.08);
+  font-size: 13px;
+}
+.speed-report-info-key {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 237, 227, 0.45);
+}
+.speed-report-info-val {
+  margin: 0;
+  text-align: right;
+  color: rgba(242, 237, 227, 0.82);
+  word-break: break-word;
+}
+
+/* ── speed test: per-visitor history (localStorage) ──────────────────────── */
+.speed-history {
+  margin-top: 36px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(242, 237, 227, 0.12);
+}
+.speed-history-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.speed-history-title {
+  margin: 0;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.speed-history-clear {
+  all: unset;
+  cursor: pointer;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(242, 237, 227, 0.5);
+  transition: color 0.2s ease;
+}
+.speed-history-clear:hover {
+  color: var(--coral);
+}
+.speed-history-empty {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: rgba(242, 237, 227, 0.55);
+}
+.speed-history-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.speed-history-row {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid rgba(242, 237, 227, 0.08);
+  font-size: 14px;
+}
+.speed-history-row > span:not(:first-child) {
+  text-align: right;
+}
+.speed-history-row--head {
+  border-top: none;
+  padding-top: 0;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(242, 237, 227, 0.4);
+}
+.speed-history-when {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 12px;
+  color: rgba(242, 237, 227, 0.6);
+}
+.speed-history-num {
+  font-family: var(--font-roboto-flex), sans-serif;
+  font-variation-settings: 'wght' 600, 'wdth' 82;
+  color: var(--bone);
+}
+
+@media (max-width: 720px) {
+  .speed-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    margin-top: 32px;
+  }
+
+  .gauge {
+    width: min(280px, 82vw);
+    align-self: center;
+  }
+
+  .gauge-val {
+    font-size: 3.4em;
+  }
+
+  .speed-stats {
+    gap: 12px;
+  }
+
+  .speed-stat {
+    flex-basis: calc(50% - 12px);
+  }
+
+  .speed-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .speed-report {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .speed-report-top {
+    grid-template-columns: 1fr;
+  }
+
+  .speed-report-metric-val {
+    font-size: 2.8em;
+  }
+
+  .speed-report-ping {
+    gap: 12px 18px;
+  }
+
+  .speed-report-info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .speed-report-info-val {
+    text-align: left;
+  }
+
+  .speed-history-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+  }
+
+  .speed-history-row > span:not(:first-child) {
+    text-align: left;
+  }
+
+
+
+
+
+
+
+}

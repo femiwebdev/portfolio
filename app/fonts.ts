@@ -1,37 +1,43 @@
-import { Roboto_Flex, Public_Sans, JetBrains_Mono, Cormorant_Garamond, Lora } from 'next/font/google';
+import { Big_Shoulders, Familjen_Grotesk, Manrope } from 'next/font/google';
+import localFont from 'next/font/local';
 
-// Engineering lens: the kinetic display face (weight/width/slant animate).
-export const robotoFlex = Roboto_Flex({
+// Two type systems, one per light condition. All four families are SIL OFL
+// and self-hosted at build time: no request leaves the site for fonts.
+
+// Night (engineering): tall condensed display + a warm grotesk for reading.
+// Google now ships Big Shoulders Display as the opsz=72 end of one variable
+// family; globals.css pins 'opsz' 72 so every size uses the Display cut.
+export const bigShoulders = Big_Shoulders({
   subsets: ['latin'],
-  axes: ['slnt', 'wdth', 'opsz'],
+  weight: 'variable',
+  axes: ['opsz'],
+  adjustFontFallback: false,
+  fallback: ['Impact', 'Arial Narrow', 'sans-serif'],
   display: 'swap',
-  variable: '--font-roboto-flex',
+  variable: '--font-display',
 });
 
-export const publicSans = Public_Sans({
+export const familjen = Familjen_Grotesk({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-public-sans',
+  variable: '--font-text',
 });
 
-export const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+// Day (design): Velvetyne's Sporting Grotesque for headings, Manrope for prose.
+export const sporting = localFont({
+  src: [
+    { path: './fonts/sporting-grotesque/SportingGrotesque-Regular.otf', weight: '400', style: 'normal' },
+    { path: './fonts/sporting-grotesque/SportingGrotesque-Bold.otf', weight: '700', style: 'normal' },
+  ],
   display: 'swap',
-  variable: '--font-jetbrains',
+  variable: '--font-paper',
+  fallback: ['Manrope', 'system-ui', 'sans-serif'],
 });
 
-// Design lens: the editorial pair from the old graphic design site.
-export const cormorant = Cormorant_Garamond({
+export const manrope = Manrope({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
   display: 'swap',
-  variable: '--font-cormorant',
+  variable: '--font-prose',
 });
 
-export const lora = Lora({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-lora',
-});
+export const fontVars = [bigShoulders, familjen, sporting, manrope].map((f) => f.variable).join(' ');

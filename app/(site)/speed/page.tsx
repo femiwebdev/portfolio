@@ -1,29 +1,27 @@
 import type { Metadata } from 'next';
-import KineticHeadline from '@/components/KineticHeadline';
 import SpeedTest from '@/components/SpeedTest';
-import Doors from '@/components/Doors';
+import './speed.css';
 
 export const metadata: Metadata = {
   title: 'Speed test',
-  description:
-    'A Cloudflare-powered read of your connection: latency, download and upload, in the same kinetic numerals as the loader.',
+  description: 'A Cloudflare-powered read of your connection: latency, download and upload.',
   alternates: { canonical: '/speed' },
 };
 
 export default function SpeedPage() {
   return (
-    <>
-      <section className="speed-stage">
-        <p className="eyebrow">tools · network</p>
-        <KineticHeadline variant="speed">Speed test</KineticHeadline>
-        <p className="speed-intro">
-          A quick read of your connection using Cloudflare&apos;s speedtest engine.
-          The numbers reflect your connection to Cloudflare&apos;s edge network,
-          not a simulated animation.
+    <section className="night page speed-stage">
+      <header className="page-head">
+        <p className="kicker">Tools</p>
+        <h1 className="display-xxl">Speed test</h1>
+        <p className="page-lede">
+          A quick read of your connection using Cloudflare&apos;s speed test engine. The numbers reflect your connection to
+          Cloudflare&apos;s edge network, not a simulated animation.
         </p>
+      </header>
+      <div className="speed-scope">
         <SpeedTest />
-      </section>
-      <Doors />
-    </>
+      </div>
+    </section>
   );
 }

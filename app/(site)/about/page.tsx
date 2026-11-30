@@ -1,16 +1,12 @@
 import type { Metadata } from 'next';
-import KineticHeadline from '@/components/KineticHeadline';
-import Reveal from '@/components/Reveal';
-import Timeline from '@/components/Timeline';
+import Image from 'next/image';
 import ContactForm from '@/components/ContactForm';
-import Portrait from '@/components/Portrait';
-import Doors from '@/components/Doors';
 import { site } from '@/content/site';
 
 export const metadata: Metadata = {
   title: 'About and contact',
   description:
-    'A software engineer who designs, and a designer who ships. Services, process, timeline and how to start a project.',
+    'A software engineer who designs, and a designer who ships. Services, how I work, and how to start a project.',
   alternates: { canonical: '/about' },
 };
 
@@ -52,124 +48,100 @@ const FAQ = [
 
 export default function AboutPage() {
   return (
-    <>
+    <div className="day about">
       <section className="about-intro">
-        <div className="about-intro-grid">
-          <div>
-            <p className="eyebrow">about</p>
-            <KineticHeadline variant="about">Olagoroye.</KineticHeadline>
-            <p className="about-lede">
-              I am a software engineer who designs, and a graphic designer who ships. I take products from a blank
-              file to something live, fast and well made, owning the engineering and the look. I care about
-              typography, performance and getting things out the door.
-            </p>
-          </div>
-          <div className="about-portrait">
-            <Portrait />
-          </div>
+        <figure className="crop about-photo">
+          <Image
+            src="/me.webp"
+            alt="Solomon Olagoroye in a green t-shirt and clear glasses, seated on a dark sofa"
+            width={1086}
+            height={1286}
+            priority
+            sizes="(max-width: 860px) 88vw, 34vw"
+          />
+        </figure>
+        <div className="about-copy">
+          <p className="kicker">About</p>
+          <h1 className="paper-xxl">Solomon Olagoroye Oluwafemi</h1>
+          <p className="about-lede">
+            I am a software engineer who designs, and a graphic designer who ships. I take products from a blank file to
+            something live, fast and well made, owning the engineering and the look.
+          </p>
+          <dl className="about-skills">
+            <div>
+              <dt>Engineering</dt>
+              <dd>TypeScript, React, Next.js, Node, PostgreSQL, APIs</dd>
+            </div>
+            <div>
+              <dt>Design</dt>
+              <dd>Brand identity, UX, type, motion, print, photo retouching</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>Figma, Photoshop, Illustrator, Premiere Pro, Affinity, Canva</dd>
+            </div>
+          </dl>
         </div>
-
-        <Reveal className="skills">
-          <div>
-            <h3>engineering</h3>
-            <p>TypeScript, React, Next.js, Node, PostgreSQL, APIs</p>
-          </div>
-          <div>
-            <h3>design</h3>
-            <p>Brand identity, UX, type, motion, print, photo retouching</p>
-          </div>
-          <div>
-            <h3>tools</h3>
-            <p>Figma, Photoshop, Illustrator, Premiere Pro, Affinity, Canva</p>
-          </div>
-        </Reveal>
       </section>
 
-      <section className="about-band">
-        <Reveal as="h2" className="section-h2">
-          What I can take on
-        </Reveal>
-        <div className="services">
+      <section className="paper-band">
+        <h2 className="paper-l">What I can take on</h2>
+        <ul className="services">
           {SERVICES.map((s) => (
-            <div key={s.h} className="service">
+            <li key={s.h}>
               <h3>{s.h}</h3>
               <p>{s.p}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section className="about-journey">
-        <Reveal as="h2" className="section-h2">
-          From my first line
-          <br />
-          to working with you.
-        </Reveal>
-        <Timeline />
-      </section>
-
-      <section className="about-band">
-        <Reveal as="h2" className="section-h2">
-          Good to know
-        </Reveal>
+      <section className="paper-band">
+        <h2 className="paper-l">Good to know</h2>
         <div className="faq">
           {FAQ.map((item) => (
             <details key={item.q}>
-              <summary>
-                {item.q}
-                <span className="faq-x mono" aria-hidden="true">
-                  +
-                </span>
-              </summary>
-              <div className="faq-a">{item.a}</div>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
             </details>
           ))}
         </div>
       </section>
 
-      <section id="contact" className="contact">
-        <h2 className="contact-h2">Let&apos;s talk.</h2>
-        <p className="contact-lede">Tell me what you are building or launching. I reply within one working day.</p>
-        <div className="contact-grid">
-          <div>
-            <a href={`mailto:${site.email}`} className="contact-mail">
-              {site.email}
-            </a>
-            <dl className="contact-details">
-              <div>
-                <dt>Call or WhatsApp</dt>
-                <dd>
-                  {site.phones.map((p) => (
-                    <a key={p.tel} href={`tel:${p.tel}`}>
-                      {p.display}
-                    </a>
-                  ))}
-                  <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
-                    Message on WhatsApp
+      <section id="contact" className="paper-band contact">
+        <div>
+          <h2 className="paper-xl">Let&apos;s talk.</h2>
+          <p className="prose">Tell me what you are building or launching. I reply within one working day.</p>
+          <dl className="contact-details">
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Call or WhatsApp</dt>
+              <dd>
+                {site.phones.map((p) => (
+                  <a key={p.tel} href={`tel:${p.tel}`}>
+                    {p.display}
                   </a>
-                </dd>
-              </div>
-              <div>
-                <dt>Elsewhere</dt>
-                <dd>
-                  {site.socials.map((s) => (
-                    <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer">
-                      {s.label}
-                    </a>
-                  ))}
-                </dd>
-              </div>
-              <div>
-                <dt>Based in</dt>
-                <dd>{site.location}, working worldwide</dd>
-              </div>
-            </dl>
-          </div>
+                ))}
+                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+                  Message on WhatsApp
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>{site.location}, working worldwide</dd>
+            </div>
+          </dl>
+        </div>
+        <div className="crop form-frame">
           <ContactForm />
         </div>
       </section>
-
-      <Doors />
-    </>
+    </div>
   );
 }

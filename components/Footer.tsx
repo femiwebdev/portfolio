@@ -4,25 +4,49 @@ import LiveViews from './LiveViews';
 
 export default function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="site-footer-head">
-        <span>{site.name}</span>
-        <span className="site-footer-links">
+    <footer className="foot">
+      <div className="foot-call">
+        <p className="foot-kicker">Got something to build or launch?</p>
+        <a href={`mailto:${site.email}`} className="foot-mail">
+          Say hello
+        </a>
+      </div>
+
+      <div className="foot-grid">
+        <div>
+          <h2 className="foot-h">Write</h2>
           <a href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+        <div>
+          <h2 className="foot-h">Call or WhatsApp</h2>
+          {site.phones.map((p) => (
+            <a key={p.tel} href={`tel:${p.tel}`}>
+              {p.display}
+            </a>
+          ))}
+        </div>
+        <div>
+          <h2 className="foot-h">Elsewhere</h2>
           {site.socials.map((s) => (
             <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer">
               {s.label}
             </a>
           ))}
-        </span>
+        </div>
+        <div>
+          <h2 className="foot-h">Site</h2>
+          <Link href="/speed">Test your connection</Link>
+          <Link href="/blog">Writing</Link>
+        </div>
       </div>
-      <div className="site-footer-live">
+
+      <div className="foot-base">
         <span>
-          {site.location}. Built with Next.js, set in Roboto Flex and Cormorant.{' '}
-          <Link href="/speed">Test your connection</Link>.
+          {site.name}, {site.location}
         </span>
-        <span className="site-footer-count">
-          <LiveViews /> <span>© {new Date().getFullYear()}</span>
+        <span className="foot-base-r">
+          <LiveViews />
+          <span>© {new Date().getFullYear()}</span>
         </span>
       </div>
     </footer>

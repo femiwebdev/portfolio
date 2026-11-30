@@ -1,12 +1,23 @@
 # femibuilds — Solomon Olagoroye Oluwafemi
 
-One portfolio for both halves of the work: software engineering (the dark,
-kinetic-type "code" lens) and graphic design (the warm editorial "paper" lens).
-It merges `OSO_Portfolio` (Next.js + Sanity + Supabase) and `graphicdznport`
-(a static one-pager) into a single fast, static-first Next.js 16 site.
+One portfolio for both halves of the work, built as **night and day**. It merges
+`OSO_Portfolio` (Next.js + Sanity + Supabase) and `graphicdznport` (a static
+one-pager) into a single fast, static-first Next.js 16 site.
 
-The signature: the green LED under the sofa in the portrait carries on as a
-mint light line across the hero and becomes the divider into the site.
+- **Night** is the engineering side, after leandropuca.it: black, bone type,
+  Big Shoulders Display set tall and uppercase over Familjen Grotesk.
+- **Day** is the design side, after d-a-d.gr: grey paper and ink, Velvetyne's
+  Sporting Grotesque set tight over Manrope, with printer's crop marks on artwork.
+- **One colour of light**: `#46F57B`, sampled from the LED strip under the sofa
+  in the portrait. It appears only where something gives off light: the LED
+  name sign, the glow lines, live and active states. On the home page the LED
+  line is the horizon where night turns to day.
+- The hero portrait (`public/me-night.webp`) is generated monochrome with only
+  that green kept in colour; the About page shows the full-colour photo.
+
+Fonts are all SIL Open Font License and self-hosted. Sporting Grotesque lives in
+`app/fonts/sporting-grotesque/` with its licence (`OFL.txt`), downloaded from
+Velvetyne's official repository (gitlab.com/velvetyne/Sporting-Grotesque).
 
 ## Run it
 
@@ -16,6 +27,7 @@ npm run dev          # http://localhost:3000
 npm run build && npm start
 npm run typecheck
 npm run images       # re-generate /public/design + portrait/icons from assets/source
+npm run images -- --portrait   # portrait, night portrait and icons only
 ```
 
 No env file is needed to run. Copy `.env.example` to `.env.local` to switch on
@@ -25,18 +37,19 @@ the contact form (Resend) and the visit counter (Supabase).
 
 ```
 app/
-  (site)/            all pages share nav, footer, motion, preloader
-    page.tsx         home: hero + underglow, two lenses, clients
-    work/            engineering case studies        (dark shell)
-    design/          gallery + lightbox + process    (paper shell, via body:has(.paper-page))
-    about/           bio, services, timeline, FAQ, contact form
-    blog/            writing
-    speed/           Cloudflare speed test
+  (site)/            all pages share the nav and footer
+    page.tsx         home: LED sign + night portrait, facts, built (night) → horizon → drew (day)
+    work/            engineering case studies        (night)
+    design/          gallery + lightbox + process    (day)
+    about/           bio, services, FAQ, contact form (day)
+    blog/            writing                          (day)
+    speed/           Cloudflare speed test (night; widget styles in speed.css)
+  fonts.ts           the four families; fonts/ holds Sporting Grotesque + OFL
   api/contact        hardened Resend relay
   api/views          visit counter (server-only Supabase key)
   sitemap.ts robots.ts manifest.ts opengraph-image.tsx icon.png
 content/             site.ts (identity + contact), entries.ts (projects, posts), design.ts (gallery)
-components/          KineticHeadline, MotionProvider, DesignGallery, Portrait, …
+components/          LedName (dot-matrix sign), Nav, Footer, DesignGallery, ContactForm, SpeedTest, …
 lib/guard.ts         rate limit, same-origin check, header-injection guard
 assets/source/       original, full-size images (not served)
 supabase/            locked-down counter schema
@@ -56,7 +69,7 @@ in `content/site.ts`.
 | Broken links | `uploads/headshot.jpeg` didn't exist (favicon, OG image, hero all broken); canonical pointed at `./Portfolio.html` | Real icon, generated OG image, correct canonicals |
 | CMS | Sanity 5 + styled-components + a Vite studio, used only as a fallback to local data | Typed content files, no CMS runtime |
 | Next.js | 15, sync `params` (removed in 16), `params: any` | 16.4, typed async `PageProps` |
-| Preloader | Mounted twice, replayed on every load | Once per session, skippable, off for reduced motion |
+| Intro | Preloader mounted twice and replayed on every load, hiding the page | The LED name lights up once over the visible page; off for reduced motion |
 | Accessibility | No skip link, no visible focus style, form without labels | Skip link, focus ring in both shells, labelled form, `aria-current` |
 | SEO | Basic metadata | sitemap, robots, manifest, OG image, JSON-LD `Person` |
 | Placeholder links | LinkedIn and X pointed at their home pages | Removed until real profiles are added |

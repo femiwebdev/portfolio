@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Reveal from '@/components/Reveal';
 import { sortedPosts } from '@/content/entries';
 
 export const metadata: Metadata = {
@@ -11,24 +10,26 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <section className="blog-head blog-page">
-      <p className="eyebrow">writing</p>
-      <h1>Notes on craft.</h1>
-      <p className="blog-sub">Engineering, design, and the space where they overlap.</p>
-      <div className="blog-grid">
+    <section className="day page">
+      <header className="page-head">
+        <p className="kicker">Writing</p>
+        <h1 className="paper-xxl">Notes on craft</h1>
+        <p className="page-lede">Engineering, design, and the space where they overlap.</p>
+      </header>
+      <ul className="posts">
         {sortedPosts().map((p) => (
-          <Reveal as="div" key={p.slug}>
+          <li key={p.slug}>
             <Link href={`/blog/${p.slug}`} className="post-row">
-              <div className="post-meta">
+              <span className="post-title">{p.title}</span>
+              <span className="post-meta">
                 <time dateTime={p.publishedAt}>{p.date}</time>
                 <span>{p.read} read</span>
-                <span className="tag">{p.tag}</span>
-              </div>
-              <span className="post-title">{p.title}</span>
+                <span>{p.tag}</span>
+              </span>
             </Link>
-          </Reveal>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

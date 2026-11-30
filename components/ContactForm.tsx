@@ -78,7 +78,7 @@ export default function ContactForm() {
       <span className="cform-status" role="status" aria-live="polite" data-status={status}>
         {status === 'sending' ? 'Sending…' : note}
       </span>
-      <button type="submit" className="btn-coral" disabled={status === 'sending'}>
+      <button type="submit" className="btn" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : status === 'sent' ? 'Sent' : 'Send message'}
       </button>
     </form>

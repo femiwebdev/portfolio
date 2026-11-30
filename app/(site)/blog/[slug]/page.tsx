@@ -25,18 +25,22 @@ export default async function ArticlePage({ params }: PageProps<'/blog/[slug]'>)
   if (!post) notFound();
 
   return (
-    <article className="article">
-      <Link href="/blog" className="back-link">
+    <article className="day page article">
+      <Link href="/blog" className="back">
         All writing
       </Link>
-      <div className="article-meta">
-        <time dateTime={post.publishedAt}>{post.date}</time>
-        <span>{post.read} read</span>
-        <span className="tag">{post.tag}</span>
+      <header className="article-head">
+        <p className="post-meta">
+          <time dateTime={post.publishedAt}>{post.date}</time>
+          <span>{post.read} read</span>
+          <span>{post.tag}</span>
+        </p>
+        <h1 className="paper-xl">{post.title}</h1>
+      </header>
+      <div className="article-body">
+        {post.intro && !post.body ? <p>{post.intro}</p> : null}
+        <RichText body={post.body} />
       </div>
-      <h1>{post.title}</h1>
-      {post.intro && !post.body ? <p>{post.intro}</p> : null}
-      <RichText body={post.body} />
     </article>
   );
 }

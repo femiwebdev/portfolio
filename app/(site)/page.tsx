@@ -1,105 +1,141 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import KineticHeadline from '@/components/KineticHeadline';
-import Doors from '@/components/Doors';
+import LedName from '@/components/LedName';
 import { projects } from '@/content/entries';
 import { designWork, clients } from '@/content/design';
 import { site } from '@/content/site';
 
-const featuredDesign = ['democracy-day', 'titans-chamber', 'girls-night']
-  .map((s) => designWork.find((d) => d.slug === s)!)
-  .filter(Boolean);
+const featured = ['democracy-day', 'titans-chamber', 'girls-night', 'ovip-2026', 'spa-tote', 'eclat']
+  .map((s) => designWork.find((d) => d.slug === s))
+  .filter((d) => d !== undefined);
 
 export default function HomePage() {
   return (
-    <div className="page-enter home">
-      <section className="home-hero">
-        <div className="home-hero-copy">
-          <p className="eyebrow">software engineer and graphic designer, {site.location}</p>
-          <h1 className="sr-only">{site.name}</h1>
-          <KineticHeadline variant="hero" hoverable>
-            Olagoroye
-          </KineticHeadline>
-          <div className="home-hero-sub" aria-hidden="true">
-            S. Oluwafemi
-          </div>
-          <p className="home-hero-lede">
-            I build fast web products and design the brands that live on them. Logo, campaign, codebase:
-            one person, no handoff.
-          </p>
-          <div className="home-hero-cta">
-            <Link href="/work" className="btn-solid">
-              See the code
-            </Link>
-            <Link href="/design" className="btn-ghost">
-              See the design
-            </Link>
-          </div>
-        </div>
+    <>
+      {/* ── night ─────────────────────────────────────────────── */}
+      <section className="night hero">
+        <h1 className="sr-only">
+          {site.name}, software engineer and graphic designer in {site.location}
+        </h1>
+        <LedName text="Olagoroye" className="hero-led" />
 
-        <figure className="home-portrait">
-          <Image
-            src="/me.webp"
-            alt="Solomon Olagoroye Oluwafemi in a green t-shirt and clear glasses, seated on a dark sofa lit green from below"
-            width={1086}
-            height={1286}
-            priority
-            sizes="(max-width: 900px) 80vw, 34vw"
-          />
-          <figcaption className="mono">available for projects, {new Date().getFullYear()}</figcaption>
-        </figure>
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <p className="hero-claim">An engineer who designs, and a designer who ships.</p>
+            <div className="hero-cols">
+              <p>
+                I build fast web products in TypeScript, React and Node, and design the brands that live on them.
+              </p>
+              <p>
+                Based in {site.location}. Identities, campaigns and print for law firms, consultancies and consumer
+                brands.
+              </p>
+            </div>
+          </div>
+
+          <figure className="hero-print">
+            <Image
+              src="/me-night.webp"
+              alt="Solomon Olagoroye on a dark sofa, lit from below by a green LED strip"
+              width={1086}
+              height={1286}
+              priority
+              sizes="(max-width: 860px) 88vw, 40vw"
+            />
+          </figure>
+        </div>
         <div className="underglow" aria-hidden="true" />
       </section>
 
-      <section className="lenses" aria-label="Two kinds of work">
-        <article className="lens lens--code">
-          <header className="lens-head">
-            <KineticHeadline variant="lens">Code</KineticHeadline>
-            <p>Web apps, platforms and dashboards in TypeScript, React and Node, shipped end to end.</p>
-          </header>
-          <ul className="lens-list">
-            {projects.slice(0, 3).map((p) => (
-              <li key={p.slug}>
-                <Link href={`/work/${p.slug}`} className="lens-row">
-                  <span className="lens-row-title">{p.title}</span>
-                  <span className="lens-row-meta">{p.result}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link href="/work" className="lens-more">
-            {projects.length === 1 ? 'Read the case study' : `All ${projects.length} projects`}
-          </Link>
-        </article>
-
-        <article className="lens lens--design">
-          <header className="lens-head">
-            <h2 className="lens-serif">Design</h2>
-            <p>Brand identities, campaigns and print for law firms, consultancies and consumer brands.</p>
-          </header>
-          <div className="lens-thumbs">
-            {featuredDesign.map((d) => (
-              <Link key={d.slug} href="/design" className={`lens-thumb${d.contain ? ' lens-thumb--contain' : ''}`}>
-                <Image src={d.src} alt={d.alt} width={d.width} height={d.height} sizes="(max-width: 900px) 30vw, 14vw" />
-              </Link>
-            ))}
+      <section className="night facts" aria-label="At a glance">
+        <dl className="facts-grid">
+          <div>
+            <dt>Engineering</dt>
+            <dd>TypeScript, React, Next.js, Node, PostgreSQL</dd>
           </div>
-          <Link href="/design" className="lens-more">
-            All {designWork.length} pieces
-          </Link>
-        </article>
+          <div>
+            <dt>Design</dt>
+            <dd>Identity, campaigns, print, retouching</dd>
+          </div>
+          <div>
+            <dt>Based</dt>
+            <dd>{site.location}, working worldwide</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>
+              <span className="pulse" aria-hidden="true" /> Taking on new projects
+            </dd>
+          </div>
+        </dl>
+        <p className="statement">
+          Most teams hire a designer, then an engineer, then spend weeks translating between the two. I do both, so the
+          logo, the campaign and the codebase come from one pair of hands and nothing gets lost in the handoff.
+        </p>
       </section>
 
-      <section className="clients" aria-label="Selected clients">
-        <span className="clients-label">Trusted by</span>
-        <ul>
-          {clients.map((c) => (
-            <li key={c}>{c}</li>
+      <section className="night built">
+        <div className="sec-head">
+          <h2 className="display-xl">Things I built</h2>
+          <Link href="/work" className="sec-link">
+            All engineering work
+          </Link>
+        </div>
+        <ul className="built-list">
+          {projects.map((p) => (
+            <li key={p.slug}>
+              <Link href={`/work/${p.slug}`} className="built-row">
+                <span className="built-title">{p.title}</span>
+                <span className="built-meta">
+                  <span>{p.role}</span>
+                  <span>{p.year}</span>
+                  <span className="built-result">{p.result}</span>
+                </span>
+              </Link>
+            </li>
           ))}
         </ul>
+        <p className="built-note">
+          More case studies are being written up. The code lives on{' '}
+          <a href={site.socials[0].href} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>{' '}
+          in the meantime.
+        </p>
       </section>
 
-      <Doors />
-    </div>
+      {/* ── the LED strip is the horizon between night and day ─── */}
+      <div className="horizon" aria-hidden="true" />
+
+      {/* ── day ───────────────────────────────────────────────── */}
+      <section className="day drew">
+        <div className="sec-head">
+          <h2 className="paper-xl">Things I drew</h2>
+          <Link href="/design" className="sec-link">
+            Full design archive, {designWork.length} pieces
+          </Link>
+        </div>
+        <ul className="drew-grid">
+          {featured.map((d) => (
+            <li key={d.slug}>
+              <Link href="/design" className="drew-card">
+                <span className={`crop drew-plate${d.contain ? ' drew-plate--contain' : ''}${d.dark ? ' is-dark' : ''}`}>
+                  <Image src={d.src} alt={d.alt} width={d.width} height={d.height} sizes="(max-width: 700px) 46vw, 30vw" />
+                </span>
+                <span className="drew-cap">
+                  <span>{d.client}</span>
+                  <span>{d.title}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="colophon">
+          <h3 className="colophon-h">Drawn for</h3>
+          {/* Sporting Grotesque's ampersand reads as an X at this size */}
+          <p>{clients.map((c) => c.replace(/ & /g, ' and ')).join(' / ')}</p>
+        </div>
+      </section>
+    </>
   );
 }

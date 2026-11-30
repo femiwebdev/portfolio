@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
-import { robotoFlex, publicSans, jetbrainsMono, cormorant, lora } from './fonts';
+import { fontVars } from './fonts';
 import { site } from '@/content/site';
 import JsonLd from '@/components/JsonLd';
 import './globals.css';
@@ -25,19 +25,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#07090a',
+  themeColor: '#050605',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const fonts = [robotoFlex, publicSans, jetbrainsMono, cormorant, lora].map((f) => f.variable).join(' ');
   return (
     // suppressHydrationWarning: extensions (Grammarly etc.) inject attributes on
     // <html>/<body> before hydration; this only silences those two elements.
-    <html lang="en" className={fonts} suppressHydrationWarning>
-      <body data-shell="dark" suppressHydrationWarning>
+    <html lang="en" className={fontVars} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
