@@ -68,7 +68,7 @@ export default function HomePage() {
             ))}
           </ul>
           <Link href="/work" className="lens-more">
-            All {projects.length} projects
+            {projects.length === 1 ? 'Read the case study' : `All ${projects.length} projects`}
           </Link>
         </article>
 

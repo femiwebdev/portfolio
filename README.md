@@ -102,10 +102,11 @@ Next steps, in order of value:
 
 ## Ideas beyond the brief
 
-- **Real case studies.** Five of the six engineering projects (Ledgerline, Cadence,
-  Northwind Studio, Pulse, Atlas Freight) and their metrics, including an "Awwwards
-  honourable mention", came from the template's sample data. Replace or remove
-  anything that isn't yours. A recruiter who checks one invented claim stops trusting the rest.
+- **Real case studies.** The five template projects (Ledgerline, Cadence, Northwind
+  Studio, Pulse, Atlas Freight) have been removed; The Relevant Woman is the only one
+  left. Add real projects to `content/entries.ts`, and check that its metrics
+  (+240% sign-ups, 1,800 matches, 4.9★) are your real numbers. A recruiter who
+  checks one invented claim stops trusting the rest.
 - **Bridge the two lenses with case studies that use both**: "I designed the Omaplex
   internship flyer *and* built the registration site behind its QR code." That
   combination is your differentiator; almost nobody else can show it.
