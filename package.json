@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "images": "node scripts/optimize-images.mjs",
     "icons": "node scripts/make-icons.mjs"
   },
