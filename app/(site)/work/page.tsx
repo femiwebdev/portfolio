@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import BuiltList from '@/components/BuiltList';
+import WorkTrack from '@/components/WorkTrack';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
@@ -10,16 +10,16 @@ export const metadata: Metadata = pageMeta({
 
 export default function WorkPage() {
   return (
-    <section className="night page">
-      <header className="page-head">
-        <p className="kicker">Engineering</p>
-        <h1 className="display-xxl">Things I built</h1>
-        <p className="page-lede">
-          Web products taken end to end: brand, interface, front end, API and data, by one person.
-        </p>
-      </header>
-
-      <BuiltList />
-    </section>
+    <WorkTrack
+      heading={
+        <header className="page-head">
+          <p className="kicker">Engineering</p>
+          <h1 className="display-xxl">Things I built</h1>
+          <p className="page-lede">
+            Web products taken end to end: brand, interface, front end, API and data, by one person.
+          </p>
+        </header>
+      }
+    />
   );
 }

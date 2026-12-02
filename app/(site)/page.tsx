@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import BuiltList from '@/components/BuiltList';
 import LedName from '@/components/LedName';
-import { designWork, clients } from '@/content/design';
+import WorkTrack from '@/components/WorkTrack';
+import ClientList from '@/components/ClientList';
+import { designWork } from '@/content/design';
 import { site } from '@/content/site';
 
 const featured = ['democracy-day', 'titans-chamber', 'girls-night', 'ovip-2026', 'spa-tote', 'eclat']
@@ -22,9 +23,7 @@ export default function HomePage() {
           <div className="hero-copy">
             <p className="hero-claim">An engineer who designs, and a designer who ships.</p>
             <div className="hero-cols">
-              <p>
-                I build fast web products in TypeScript, React and Node, and design the brands that live on them.
-              </p>
+              <p>I build fast web products in TypeScript, React and Node, and design the brands that live on them.</p>
               <p>
                 Based in {site.location}. Identities, campaigns and print for law firms, consultancies and consumer
                 brands.
@@ -73,15 +72,16 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section className="night built">
-        <div className="sec-head">
-          <h2 className="display-xl">Things I built</h2>
-          <Link href="/work" className="sec-link">
-            All engineering work
-          </Link>
-        </div>
-        <BuiltList />
-      </section>
+      <WorkTrack
+        heading={
+          <div className="sec-head">
+            <h2 className="display-xl">Things I built</h2>
+            <Link href="/work" className="sec-link">
+              All engineering work
+            </Link>
+          </div>
+        }
+      />
 
       <div className="horizon" aria-hidden="true" />
 
@@ -96,8 +96,16 @@ export default function HomePage() {
           {featured.map((d) => (
             <li key={d.slug}>
               <Link href="/design" className="drew-card" data-cursor="View">
-                <span className={`crop drew-plate${d.contain ? ' drew-plate--contain' : ''}${d.dark ? ' is-dark' : ''}`}>
-                  <Image src={d.src} alt={d.alt} width={d.width} height={d.height} sizes="(max-width: 700px) 46vw, 30vw" />
+                <span
+                  className={`crop drew-plate${d.contain ? ' drew-plate--contain' : ''}${d.dark ? ' is-dark' : ''}`}
+                >
+                  <Image
+                    src={d.src}
+                    alt={d.alt}
+                    width={d.width}
+                    height={d.height}
+                    sizes="(max-width: 700px) 46vw, 30vw"
+                  />
                 </span>
                 <span className="drew-cap">
                   <span>{d.client}</span>
@@ -109,8 +117,7 @@ export default function HomePage() {
         </ul>
         <div className="colophon">
           <h3 className="colophon-h">Drawn for</h3>
-          {/* Sporting Grotesque's & looks like an X */}
-          <p>{clients.map((c) => c.replace(/ & /g, ' and ')).join(' / ')}</p>
+          <ClientList />
         </div>
       </section>
     </>

@@ -152,14 +152,59 @@ export const designWork: DesignPiece[] = [
   }),
 ];
 
-export const clients = [
-  'Omaplex Law Firm',
-  'O.M. Atoyebi SAN & Partners',
-  'Eclat Human Resources',
-  'Titans Chamber',
-  'Milestone Chamber',
-  'Law Central',
-  'Spa De Luxe',
-  'Stacked Engineer',
-  'Fred’s Manicure & Pedicure',
+// `url` turns the name into a link to the client's own site.
+export const clients: { name: string; url?: string }[] = [
+  { name: 'Omaplex Law Firm', url: 'https://omaplex.com.ng' },
+  { name: 'O.M. Atoyebi SAN & Partners' },
+  { name: 'Eclat Human Resources', url: 'https://eclathrconsulting.com.ng' },
+  { name: 'Titans Chamber' },
+  { name: 'Milestone Chamber' },
+  { name: 'Law Central' },
+  { name: 'Spa De Luxe' },
+  { name: 'Stacked Engineer' },
+  { name: 'Fred’s Manicure & Pedicure' },
+];
+
+// "The commercial thinking behind the brand work": what each client needed, what
+// was decided, and where it ended up. `pieces` are designWork slugs shown as plates.
+export const brandCases: {
+  client: string;
+  url?: string;
+  pieces: string[];
+  opportunity: string;
+  decisions: string;
+  practice: string;
+}[] = [
+  {
+    client: 'Omaplex Law Firm',
+    url: 'https://omaplex.com.ng',
+    pieces: ['democracy-day', 'ovip-2026'],
+    opportunity:
+      'Be the firm people remember between cases: visible on the days the country is talking, and the first choice for law students looking for experience.',
+    decisions:
+      'One house style for every post, a monogram that works as an avatar, and reusable templates so the team can publish without waiting on a designer.',
+    practice:
+      'National-day campaigns, two editions of the virtual internship drive, a team celebration series and the monogram across stationery and social.',
+  },
+  {
+    client: 'Eclat Human Resources',
+    url: 'https://eclathrconsulting.com.ng',
+    pieces: ['eclat'],
+    opportunity:
+      'Look like a consultancy a board would trust with its people, in a market where HR firms are hard to tell apart.',
+    decisions:
+      'A monogram of joined figures for the idea of people working together, set beside a classical logotype that reads as established rather than trendy.',
+    practice:
+      'A logotype built to hold up at signage size and as a favicon, ready for the firm’s site, documents and office.',
+  },
+  {
+    client: 'Spa De Luxe',
+    pieces: ['spa-tote', 'spa-mug'],
+    opportunity:
+      'Make the spa feel premium from the moment a client sees the logo, and turn the things clients carry home into advertising.',
+    decisions:
+      'A script wordmark with a petal mark, drawn to survive single-colour printing, embroidery and a reversed version for dark surfaces.',
+    practice:
+      'The identity on a retail tote, staff uniforms and ceramic mugs: three surfaces, each checked before anything was printed.',
+  },
 ];

@@ -12,7 +12,9 @@ export default function WhatsAppButton() {
       data-cursor="Chat"
     >
       <Icon name="whatsapp" size={26} />
-      <span className="wa-label">Chat on WhatsApp</span>
+      <span className="wa-label" aria-hidden="true">
+        Chat on WhatsApp
+      </span>
     </a>
   );
 }
