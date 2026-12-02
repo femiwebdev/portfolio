@@ -15,3 +15,6 @@ next-env.d.ts
 
 # full-size design originals (35 MB) stay local; optimised copies live in /public/design
 /assets/source/work/
+
+# raw site captures (npm run screens); optimised copies live in /public/work
+/assets/source/screens/

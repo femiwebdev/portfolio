@@ -1,5 +1,6 @@
-// npm run images                design work + portraits
+// npm run images                design work + portraits + site screenshots
 // npm run images -- --portrait  portraits only
+// npm run images -- --screens   site screenshots only (from npm run screens)
 import sharp from 'sharp';
 import { readdir, mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -14,6 +15,24 @@ const slug = (f) =>
 await mkdir(path.join(out, 'design'), { recursive: true });
 
 const portraitOnly = process.argv.includes('--portrait');
+const screensOnly = process.argv.includes('--screens');
+
+// Site screenshots for case studies: desktop shots at 1600 wide, phone shots (captured at 2x) at 780.
+if (!portraitOnly) {
+  await mkdir(path.join(out, 'work'), { recursive: true });
+  for (const f of await readdir(path.join(src, 'screens')).catch(() => [])) {
+    if (!/\.png$/i.test(f)) continue;
+    const input = path.join(src, 'screens', f);
+    const { width = 0 } = await sharp(input).metadata();
+    const dest = path.join(out, 'work', `${slug(f)}.webp`);
+    const info = await sharp(input)
+      .resize({ width: width < 1000 ? 780 : 1600, withoutEnlargement: true })
+      .webp({ quality: 80 })
+      .toFile(dest);
+    console.log(`work/${slug(f)}.webp  ${info.width}x${info.height}  ${(info.size / 1024).toFixed(0)}KB`);
+  }
+}
+if (screensOnly) process.exit(0);
 
 for (const f of portraitOnly ? [] : await readdir(path.join(src, 'work'))) {
   if (!/\.(png|jpe?g|webp)$/i.test(f)) continue;

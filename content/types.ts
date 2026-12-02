@@ -9,6 +9,14 @@ export type Block =
   | { kind: 'h2'; text: string }
   | { kind: 'code'; code: string };
 
+export interface Screen {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  phone?: boolean;
+}
+
 export interface Project {
   slug: string;
   n: string;
@@ -20,7 +28,8 @@ export interface Project {
   summary?: string;
   problem?: string;
   contribution?: string;
-  screens?: string[];
+  /** screenshots in /public/work; `phone` ones are shown in a row of phone frames */
+  screens?: Screen[];
   metrics?: { v: string; l: string }[];
   stack?: string[];
   eyebrow?: string;

@@ -41,6 +41,12 @@ const GLYPHS: Record<string, string[]> = {
 };
 
 const PITCH = 10; // distance between dot centres
+
+// Repeatable "random" in [0, 1), so server and client render the same scatter.
+const hash = (n: number) => {
+  const x = Math.sin(n * 12.9898) * 43758.5453;
+  return x - Math.floor(x);
+};
 export const R = 3.6;
 
 export function ledCells(text: string) {
@@ -92,7 +98,20 @@ export default function LedName({
       </g>
       <g className="led-on">
         {lit.map((d, i) => (
-          <circle key={i} cx={d.x} cy={d.y} r={R} style={{ animationDelay: `${300 + d.c * 22}ms` }} />
+          <circle
+            key={i}
+            cx={d.x}
+            cy={d.y}
+            r={R}
+            // each dot starts scattered below the sign and lands column by column, left to right
+            style={
+              {
+                '--d': `${200 + d.c * 16 + Math.round(hash(i) * 160)}ms`,
+                '--dx': `${Math.round((hash(i + 0.5) - 0.5) * w * 0.35)}px`,
+                '--dy': `${Math.round(h * (1.6 + hash(i + 0.25) * 1.4))}px`,
+              } as React.CSSProperties
+            }
+          />
         ))}
       </g>
     </svg>

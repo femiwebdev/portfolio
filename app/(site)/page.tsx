@@ -1,14 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import LedName from '@/components/LedName';
+import LedRepel from '@/components/LedRepel';
+import ScrollWords from '@/components/ScrollWords';
 import WorkTrack from '@/components/WorkTrack';
+import DrewTrack from '@/components/DrewTrack';
 import ClientList from '@/components/ClientList';
 import { designWork } from '@/content/design';
 import { site } from '@/content/site';
-
-const featured = ['democracy-day', 'titans-chamber', 'girls-night', 'ovip-2026', 'spa-tote', 'eclat']
-  .map((s) => designWork.find((d) => d.slug === s))
-  .filter((d) => d !== undefined);
 
 export default function HomePage() {
   return (
@@ -18,6 +17,7 @@ export default function HomePage() {
           {site.name}, software engineer and graphic designer in {site.location}
         </h1>
         <LedName text="Olagoroye" className="hero-led" />
+        <LedRepel selector=".hero-led" area=".hero" />
 
         <div className="hero-grid">
           <div className="hero-copy">
@@ -66,10 +66,11 @@ export default function HomePage() {
             </dd>
           </div>
         </dl>
-        <p className="statement">
-          Most teams hire a designer, then an engineer, then spend weeks translating between the two. I do both, so the
-          logo, the campaign and the codebase come from one pair of hands and nothing gets lost in the handoff.
-        </p>
+        <ScrollWords
+          className="statement"
+          accent={['both']}
+          text="Most teams hire a designer, then an engineer, then spend weeks translating between the two. I do both, so the logo, the campaign and the codebase come from one pair of hands and nothing gets lost in the handoff."
+        />
       </section>
 
       <WorkTrack
@@ -85,36 +86,18 @@ export default function HomePage() {
 
       <div className="horizon" aria-hidden="true" />
 
+      <DrewTrack
+        heading={
+          <div className="sec-head">
+            <h2 className="paper-xl">Things I drew</h2>
+            <Link href="/design" className="sec-link">
+              Full design archive, {designWork.length} pieces
+            </Link>
+          </div>
+        }
+      />
+
       <section className="day drew">
-        <div className="sec-head">
-          <h2 className="paper-xl">Things I drew</h2>
-          <Link href="/design" className="sec-link">
-            Full design archive, {designWork.length} pieces
-          </Link>
-        </div>
-        <ul className="drew-grid">
-          {featured.map((d) => (
-            <li key={d.slug}>
-              <Link href="/design" className="drew-card" data-cursor="View">
-                <span
-                  className={`crop drew-plate${d.contain ? ' drew-plate--contain' : ''}${d.dark ? ' is-dark' : ''}`}
-                >
-                  <Image
-                    src={d.src}
-                    alt={d.alt}
-                    width={d.width}
-                    height={d.height}
-                    sizes="(max-width: 700px) 46vw, 30vw"
-                  />
-                </span>
-                <span className="drew-cap">
-                  <span>{d.client}</span>
-                  <span>{d.title}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
         <div className="colophon">
           <h3 className="colophon-h">Drawn for</h3>
           <ClientList />

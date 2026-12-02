@@ -1,4 +1,14 @@
-import type { Project, Post } from './types';
+import type { Project, Post, Screen } from './types';
+
+// Screenshots come from `npm run screens` + `npm run images -- --screens`.
+const desk = (file: string, alt: string): Screen => ({ src: `/work/${file}.webp`, alt, width: 1440, height: 900 });
+const phone = (file: string, alt: string): Screen => ({
+  src: `/work/${file}.webp`,
+  alt,
+  width: 780,
+  height: 1688,
+  phone: true,
+});
 
 export const projects: Project[] = [
   {
@@ -17,10 +27,18 @@ export const projects: Project[] = [
     contribution:
       'Sole engineer and designer. I owned brand, UX, the React front-end, the Node API, and a matching engine that pairs mentees to mentors by goals and availability.',
     screens: [
-      'product screen — mentee dashboard',
-      'product screen — match flow',
-      'product screen — cohort analytics',
+      desk(
+        'trw-home',
+        'The Relevant Woman home page: “Empowering the Next Generation of Influential Women” over a photo strip',
+      ),
+      desk('trw-community', 'Community section with a group photo and counters for years, members and team'),
+      desk('trw-gallery', '“Exploring the Boundaries of Imagination” photo gallery of members at events'),
+      desk('trw-events', 'Featured events with the Relevant Woman Academy graduation ceremony card'),
+      desk('trw-testimonials', '“Why Our Members Love Working With Us” testimonial carousel with star ratings'),
+      desk('trw-team', '“The People Behind the Vision” team carousel with portraits of the founder and board'),
+      phone('trw-mobile', 'The home page hero on a phone'),
     ],
+    links: [{ label: 'Visit drelevantwoman.com', href: 'https://www.drelevantwoman.com/' }],
     metrics: [
       { v: '+240%', l: 'mentorship sign-ups in 3 months' },
       { v: '1,800', l: 'mentees matched automatically' },
@@ -52,6 +70,36 @@ export const projects: Project[] = [
     ],
     stack: ['JavaScript', 'WebAssembly', 'pdf-lib', 'PDF.js', 'qpdf', 'ffmpeg.wasm', 'ONNX Runtime Web', 'Alpine.js', 'Tailwind', 'Python', 'FastAPI', 'Docker'],
     links: [{ label: 'Source code on GitHub', href: 'https://github.com/femiwebdev/softool' }],
+  },
+  {
+    slug: 'omaplex-certificate-portal',
+    n: '03',
+    title: 'Omaplex Certificate Portal',
+    role: 'Design + full-stack',
+    result: 'Certificates by verified email',
+    year: '2026',
+    scope: 'Certificate lookup · email verification · admin',
+    eyebrow: 'case study · law firm internship portal',
+    summary:
+      'A secure portal where interns of the Omaplex Virtual Internship Programme (OVIP 2026) find their record, confirm their identity by email and download their own certificate as a PDF.',
+    problem:
+      'Every intern in the programme needed a personalised certificate. Sending them out one by one is slow and error-prone, and a public download link would let anyone fetch anyone else’s certificate.',
+    contribution:
+      'I designed and built the portal in the firm’s house style. An intern enters any of their names and their registered email; the portal sends a one-time code to that address, and only after it is confirmed does it release that person’s PDF. Bot protection sits in front of the form, and an administrator area manages the records.',
+    screens: [
+      desk(
+        'portal-home',
+        'OVIP 2026 certificate portal: “Your dedication deserves to be recognised” beside the Retrieve your certificate form',
+      ),
+      desk(
+        'portal-steps',
+        'The certificate form with the three steps underneath: find your record, confirm your identity, download your PDF',
+      ),
+      phone('portal-mobile', 'The portal’s opening screen on a phone'),
+      phone('portal-mobile-form', 'The certificate form on a phone, with the bot check and privacy note'),
+    ],
+    stack: ['Next.js', 'React', 'Email one-time codes', 'Cloudflare Turnstile', 'Vercel'],
+    links: [{ label: 'Visit portal.omaplex.com.ng', href: 'https://portal.omaplex.com.ng/' }],
   },
 ];
 

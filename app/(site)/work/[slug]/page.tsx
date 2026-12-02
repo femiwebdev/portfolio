@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -22,6 +23,9 @@ export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): P
 export default async function CasePage({ params }: PageProps<'/work/[slug]'>) {
   const project = getProject((await params).slug);
   if (!project) notFound();
+  // shown in the browser bar above each screenshot
+  const live = project.links?.find((l) => !l.href.includes('github.com'));
+  const host = live ? new URL(live.href).hostname.replace(/^www\./, '') : null;
 
   return (
     <article className="night page case">
@@ -92,12 +96,47 @@ export default async function CasePage({ params }: PageProps<'/work/[slug]'>) {
         <section className="case-block">
           <h2 className="display-l">The work</h2>
           <div className="case-screens">
-            {project.screens.map((s) => (
-              <div key={s} className="case-screen">
-                <span>{s}</span>
-              </div>
-            ))}
+            {project.screens
+              .filter((s) => !s.phone)
+              .map((s) => (
+                <figure key={s.src} className="case-shot">
+                  {host && (
+                    <span className="case-bar" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                      <span>{host}</span>
+                    </span>
+                  )}
+                  <a href={s.src} target="_blank" rel="noopener noreferrer" data-cursor="Open">
+                    <Image
+                      src={s.src}
+                      alt={s.alt}
+                      width={s.width}
+                      height={s.height}
+                      sizes="(max-width: 860px) 92vw, 46vw"
+                    />
+                  </a>
+                </figure>
+              ))}
           </div>
+          {project.screens.some((s) => s.phone) && (
+            <div className="case-phones">
+              {project.screens
+                .filter((s) => s.phone)
+                .map((s) => (
+                  <figure key={s.src} className="case-phone">
+                    <Image
+                      src={s.src}
+                      alt={s.alt}
+                      width={s.width}
+                      height={s.height}
+                      sizes="(max-width: 860px) 60vw, 280px"
+                    />
+                  </figure>
+                ))}
+            </div>
+          )}
         </section>
       ) : null}
 
