@@ -13,6 +13,10 @@ const KINDS = new Set([
   'Something else',
 ]);
 
+// Provider failures answer 503, not 502: Cloudflare sits in front of the site and swaps
+// any 502/504 from the origin for its own "error code: 502" page, which hides this message.
+const SEND_FAILED = 503;
+
 const fail = (status: number, error: string, headers?: HeadersInit) =>
   NextResponse.json({ ok: false, error }, { status, headers });
 
@@ -79,11 +83,11 @@ export async function POST(req: Request) {
     });
     if (!res.ok) {
       console.error('[contact] provider rejected message', res.status, await res.text());
-      return fail(502, 'Message not sent. Try again, or email me directly.');
+      return fail(SEND_FAILED, 'Message not sent. Try again, or email me directly.');
     }
   } catch (err) {
     console.error('[contact] provider unreachable', err);
-    return fail(502, 'Message not sent. Try again, or email me directly.');
+    return fail(SEND_FAILED, 'Message not sent. Try again, or email me directly.');
   }
 
   return NextResponse.json({ ok: true });
