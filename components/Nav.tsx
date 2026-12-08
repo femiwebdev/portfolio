@@ -3,13 +3,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { navLinks } from '@/content/site';
 
-const LINKS = [
-  { href: '/work', label: 'Code' },
-  { href: '/design', label: 'Design' },
-  { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Writing' },
-];
 
 // mix-blend-mode: difference keeps one nav readable on both black and paper.
 export default function Nav() {
@@ -43,7 +38,7 @@ export default function Nav() {
         Femi Olagoroye
       </Link>
       <div className="nav-links">
-        {LINKS.map((l) => (
+        {navLinks.map((l) => (
           <Link key={l.href} href={l.href} className="nav-link" aria-current={isActive(l.href) ? 'page' : undefined}>
             {l.label}
           </Link>

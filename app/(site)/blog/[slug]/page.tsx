@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import RichText from '@/components/RichText';
-import { getPost, posts } from '@/content/entries';
+import ShareRow from '@/components/ShareRow';
+import { getPost, posts } from '@/lib/posts';
 import { site } from '@/content/site';
 import { pageMeta } from '@/lib/seo';
 
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): P
     type: 'article',
     publishedTime: post.publishedAt,
     tags: [post.tag],
+    canonical: post.original?.url,
   });
 }
 
@@ -56,11 +58,21 @@ export default async function ArticlePage({ params }: PageProps<'/blog/[slug]'>)
           <span>{post.tag}</span>
         </p>
         <h1 className="paper-xl">{post.title}</h1>
+        {post.original && (
+          <p className="article-original">
+            First published on{' '}
+            <a href={post.original.url} target="_blank" rel="noopener noreferrer">
+              {post.original.name}
+            </a>
+            .
+          </p>
+        )}
       </header>
       <div className="article-body">
         {post.intro && !post.body ? <p>{post.intro}</p> : null}
         <RichText body={post.body} />
       </div>
+      <ShareRow url={`${site.url}/blog/${post.slug}`} title={post.title} />
     </article>
   );
 }

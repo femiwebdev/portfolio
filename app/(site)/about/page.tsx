@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import ContactForm from '@/components/ContactForm';
 import Icon from '@/components/Icon';
+import { books, lede, skills, story, tools } from '@/content/profile';
 import { site } from '@/content/site';
 import { pageMeta } from '@/lib/seo';
 
@@ -66,28 +67,72 @@ export default function AboutPage() {
         <div className="about-copy">
           <p className="kicker">About</p>
           <h1 className="paper-xxl">Solomon Olagoroye Oluwafemi</h1>
-          <p className="about-lede">
-            I am a software engineer who designs, and a graphic designer who ships. I take products from a blank file to
-            something live, fast and well made, owning the engineering and the look.
-          </p>
+          <p className="about-lede">{lede}</p>
           <dl className="about-skills">
-            <div>
-              <dt>Engineering</dt>
-              <dd>TypeScript, React, Next.js, Node, PostgreSQL, APIs</dd>
-            </div>
-            <div>
-              <dt>AI</dt>
-              <dd>Prompt engineering, LLM features, structured output, evaluation</dd>
-            </div>
-            <div>
-              <dt>Design</dt>
-              <dd>Brand identity, UX, type, motion, print, photo retouching</dd>
-            </div>
-            <div>
-              <dt>Tools</dt>
-              <dd>Figma, Photoshop, Illustrator, Premiere Pro, Affinity, Canva</dd>
-            </div>
+            {skills.map((k) => (
+              <div key={k.h}>
+                <dt>{k.h}</dt>
+                <dd>{k.d}</dd>
+              </div>
+            ))}
           </dl>
+          <p className="about-cv">
+            <a href="/cv.pdf" download="Solomon-Olagoroye-CV.pdf" className="btn btn--ink">
+              Download CV (PDF)
+            </a>
+            <a href="/cv" className="sec-link">
+              View it as a page
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section className="paper-band me" aria-labelledby="me-h">
+        <h2 className="paper-l me-h" id="me-h">
+          About me
+        </h2>
+        <div className="me-body">
+          {story
+            .filter((b) => b.p.length)
+            .map((b) => (
+              <div key={b.h} className="me-block">
+                <h3>{b.h}</h3>
+                {b.p.map((t) => (
+                  <p key={t}>{t}</p>
+                ))}
+              </div>
+            ))}
+          {books.length ? (
+            <div className="me-block">
+              <h3>Books I love</h3>
+              <ul className="me-books">
+                {books.map((b) => (
+                  <li key={b.title}>
+                    <cite>{b.title}</cite> by {b.author}
+                    {b.note ? <span>{b.note}</span> : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="paper-band" aria-labelledby="tools-h">
+        <h2 className="paper-l" id="tools-h">
+          Tools I use
+        </h2>
+        <div className="me-tools">
+          {tools.map((t) => (
+            <div key={t.h}>
+              <h3 className="list-h">{t.h}</h3>
+              <ul className="tags">
+                {t.items.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 

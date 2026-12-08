@@ -23,3 +23,11 @@ export const site = {
   ],
   xHandle: '@Femibuilds_dev',
 } as const;
+
+// Top navigation, also listed in the footer menu (which leaves out `footer: false` items).
+export const navLinks = [
+  { href: '/work', label: 'Code' },
+  { href: '/design', label: 'Design' },
+  { href: '/about', label: 'About' },
+  { href: '/blog', label: 'Writing', footer: false },
+];

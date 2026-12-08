@@ -1,4 +1,4 @@
-import { getPost, posts } from '@/content/entries';
+import { getPost, posts } from '@/lib/posts';
 import { dayCard, ogSize } from '@/lib/og';
 
 export const size = ogSize;

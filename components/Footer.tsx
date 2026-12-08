@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { site } from '@/content/site';
+import { navLinks, site } from '@/content/site';
 import LiveViews from './LiveViews';
 import Icon from './Icon';
 
@@ -39,10 +39,18 @@ export default function Footer() {
             </a>
           ))}
         </div>
-        <div>
-          <h2 className="foot-h">Read</h2>
-          <Link href="/blog">Writing</Link>
-        </div>
+        <nav aria-label="Footer">
+          <h2 className="foot-h">Menu</h2>
+          <Link href="/">Home</Link>
+          {navLinks
+            .filter((l) => l.footer !== false)
+            .map((l) => (
+              <Link key={l.href} href={l.href}>
+                {l.label}
+              </Link>
+            ))}
+          <Link href="/about#contact">Contact</Link>
+        </nav>
       </div>
 
       <div className="foot-base">

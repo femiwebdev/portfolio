@@ -10,6 +10,7 @@ export function pageMeta({
   type = 'website',
   publishedTime,
   tags,
+  canonical,
 }: {
   title: string;
   description: string;
@@ -17,12 +18,14 @@ export function pageMeta({
   type?: 'website' | 'article';
   publishedTime?: string;
   tags?: string[];
+  /** set when the page first appeared elsewhere (e.g. a post imported from dev.to) */
+  canonical?: string;
 }): Metadata {
   const url = `${site.url}${path}`;
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: canonical ?? path },
     openGraph: {
       type,
       url,

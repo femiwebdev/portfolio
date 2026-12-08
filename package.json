@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "images": "node scripts/optimize-images.mjs",
     "icons": "node scripts/make-icons.mjs",
-    "screens": "node scripts/capture-screens.mjs"
+    "screens": "node scripts/capture-screens.mjs",
+    "cv": "node scripts/make-cv.mjs"
   },
   "engines": {
     "node": ">=22"

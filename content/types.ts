@@ -1,12 +1,16 @@
 export type Inline =
   | string
   | { em: string }
+  | { strong: string }
   | { code: string }
   | { link: { href: string; text: string } };
 
 export type Block =
   | { kind: 'p'; text: Inline[] }
   | { kind: 'h2'; text: string }
+  | { kind: 'h3'; text: string }
+  | { kind: 'ul'; items: Inline[][] }
+  | { kind: 'quote'; text: Inline[] }
   | { kind: 'code'; code: string };
 
 export interface Screen {
@@ -45,6 +49,8 @@ export interface Post {
   tag: string;
   intro?: string;
   body?: Block[];
+  /** where the post first appeared, e.g. dev.to; used as the canonical URL */
+  original?: { name: string; url: string };
 }
 
 export type DesignCategory = 'identity' | 'campaigns' | 'collateral';

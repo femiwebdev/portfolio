@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { site } from '@/content/site';
-import { posts, projects } from '@/content/entries';
+import { projects } from '@/content/entries';
+import { posts } from '@/lib/posts';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
