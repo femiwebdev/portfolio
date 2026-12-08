@@ -1,4 +1,4 @@
-import { posts } from '@/lib/posts';
+import { getPosts } from '@/lib/posts';
 import { site } from '@/content/site';
 
 // RSS for the blog, built once per deploy. Readers and services such as LinkedIn
@@ -8,7 +8,7 @@ export const dynamic = 'force-static';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export function GET() {
-  const items = posts
+  const items = getPosts()
     .map((p) => {
       const url = `${site.url}/blog/${p.slug}`;
       return `    <item>

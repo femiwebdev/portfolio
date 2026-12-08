@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { site } from '@/content/site';
 import { projects } from '@/content/entries';
-import { posts } from '@/lib/posts';
+import { getPosts } from '@/lib/posts';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -14,6 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pages,
     ...projects.map((p) => ({ url: `${site.url}/work/${p.slug}`, lastModified: now, priority: 0.6 })),
-    ...posts.map((p) => ({ url: `${site.url}/blog/${p.slug}`, lastModified: new Date(p.publishedAt), priority: 0.5 })),
+    ...getPosts().map((p) => ({ url: `${site.url}/blog/${p.slug}`, lastModified: new Date(p.publishedAt), priority: 0.5 })),
   ];
 }

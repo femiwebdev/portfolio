@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { posts } from '@/lib/posts';
+import { getPosts } from '@/lib/posts';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
@@ -21,7 +21,7 @@ export default function BlogPage() {
         </a>
       </header>
       <ul className="posts">
-        {posts.map((p) => (
+        {getPosts().map((p) => (
           <li key={p.slug}>
             <Link href={`/blog/${p.slug}`} className="post-row" data-cursor="Read">
               <span className="post-title">{p.title}</span>

@@ -3,12 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import RichText from '@/components/RichText';
 import ShareRow from '@/components/ShareRow';
-import { getPost, posts } from '@/lib/posts';
+import { getPost, getPosts } from '@/lib/posts';
 import { site } from '@/content/site';
 import { pageMeta } from '@/lib/seo';
 
 export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
+  return getPosts().map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): Promise<Metadata> {

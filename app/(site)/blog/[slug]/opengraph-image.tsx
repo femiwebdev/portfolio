@@ -1,4 +1,4 @@
-import { getPost, posts } from '@/lib/posts';
+import { getPost, getPosts } from '@/lib/posts';
 import { dayCard, ogSize } from '@/lib/og';
 
 export const size = ogSize;
@@ -6,7 +6,7 @@ export const contentType = 'image/png';
 export const alt = 'Article by Femi Olagoroye';
 
 export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
+  return getPosts().map((p) => ({ slug: p.slug }));
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {

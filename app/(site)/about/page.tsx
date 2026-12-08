@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import ContactForm from '@/components/ContactForm';
+import CvButton from '@/components/CvButton';
 import Icon from '@/components/Icon';
-import { books, lede, skills, story, tools } from '@/content/profile';
+import { books, certifications, education, lede, skills, story, tools } from '@/content/profile';
 import { site } from '@/content/site';
 import { pageMeta } from '@/lib/seo';
 
@@ -53,6 +54,7 @@ const FAQ = [
 export default function AboutPage() {
   return (
     <div className="day about">
+      <CvButton />
       <section className="about-intro">
         <figure className="crop about-photo">
           <Image
@@ -76,14 +78,6 @@ export default function AboutPage() {
               </div>
             ))}
           </dl>
-          <p className="about-cv">
-            <a href="/cv.pdf" download="Solomon-Olagoroye-CV.pdf" className="btn btn--ink">
-              Download CV (PDF)
-            </a>
-            <a href="/cv" className="sec-link">
-              View it as a page
-            </a>
-          </p>
         </div>
       </section>
 
@@ -109,6 +103,7 @@ export default function AboutPage() {
                 {books.map((b) => (
                   <li key={b.title}>
                     <cite>{b.title}</cite> by {b.author}
+                    {b.quote ? <q>{b.quote}</q> : null}
                     {b.note ? <span>{b.note}</span> : null}
                   </li>
                 ))}
@@ -116,6 +111,30 @@ export default function AboutPage() {
             </div>
           ) : null}
         </div>
+      </section>
+
+      <section className="paper-band" aria-labelledby="creds-h">
+        <h2 className="paper-l" id="creds-h">
+          Education and certifications
+        </h2>
+        <ul className="creds">
+          <li>
+            <strong>{education.degree}</strong>
+            <span>
+              {education.school}, {education.year}
+            </span>
+          </li>
+          {certifications.map((c) => (
+            <li key={c.url}>
+              <a href={c.url} target="_blank" rel="noopener noreferrer">
+                <strong>{c.title}</strong>
+              </a>
+              <span>
+                {c.issuer}, {c.date} · <a href={c.url} target="_blank" rel="noopener noreferrer">Verify</a>
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="paper-band" aria-labelledby="tools-h">

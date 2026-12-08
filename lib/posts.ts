@@ -128,9 +128,12 @@ function load(file: string): Post {
   };
 }
 
-export const posts: Post[] = readdirSync(DIR)
-  .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
-  .map(load)
-  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+// Read the folder on every call: a build reads it once per page anyway, and in
+// `next dev` a post you just saved shows up without restarting the server.
+export const getPosts = (): Post[] =>
+  readdirSync(DIR)
+    .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
+    .map(load)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
-export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
+export const getPost = (slug: string) => getPosts().find((p) => p.slug === slug);

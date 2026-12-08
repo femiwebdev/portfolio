@@ -2573,171 +2573,89 @@ html:has(main > .day:only-child) {
   }
 }
 
-/* about: CV download */
-.about-cv {
-  display: flex;
-  flex-wrap: wrap;
+/* about: floating CV download (bottom-left; WhatsApp is bottom-right) */
+.cv-float {
+  position: fixed;
+  left: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.4vw, 32px);
+  z-index: 45;
+  display: inline-flex;
   align-items: center;
-  gap: 14px 24px;
-  margin-top: 8px;
-}
-
-/* CV: an A4 sheet on screen, the same sheet edge to edge in print (npm run cv) */
-html:has(main.cv),
-body:has(main.cv) {
-  background: #d9d9d6;
-}
-
-.cv {
-  padding: 32px 16px 64px;
-  color: var(--ink);
-  font: 400 10.5pt/1.45 var(--font-prose), system-ui, sans-serif;
-}
-
-.cv a {
-  color: inherit;
-  text-underline-offset: 2px;
-}
-
-.cv-actions {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  margin-bottom: 20px;
-  font-size: 14px;
-}
-
-.cv-actions a:first-child {
-  padding: 10px 18px;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 16px;
   background: var(--ink);
   color: var(--paper-hi);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 14px 34px -14px rgba(11, 11, 12, 0.7);
+  font: 600 15px/1 var(--font-prose), sans-serif;
   text-decoration: none;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s ease, background 0.2s ease;
 }
 
-.cv-sheet {
-  width: 210mm;
-  min-height: 297mm;
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 16mm 16mm 14mm;
-  background: #fff;
-  box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.5);
+.cv-float:hover {
+  transform: translateY(-3px);
+  background: #1d1d20;
+  box-shadow: 0 0 0 1px rgba(70, 245, 123, 0.55), 0 18px 40px -14px rgba(11, 11, 12, 0.75);
 }
 
-.cv-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  padding-bottom: 10px;
-  border-bottom: 2.5px solid var(--led);
+.cv-float svg {
+  color: var(--led);
 }
 
-.cv-head h1 {
-  font: 400 25pt/1 var(--font-paper), sans-serif;
-  letter-spacing: -0.05em;
+.cv-float-meta {
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  letter-spacing: 0.06em;
 }
 
-.cv-role {
-  margin-top: 6px;
-  font-size: 11.5pt;
-  color: var(--graphite);
-}
-
-.cv-contact {
+/* about: education and certifications */
+.creds {
   display: grid;
-  justify-items: end;
-  gap: 1px;
-  font-size: 9pt;
-  text-align: right;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px clamp(24px, 4vw, 64px);
 }
 
-.cv-contact li {
-  white-space: nowrap;
-}
-
-.cv-contact a {
-  text-decoration: none;
-}
-
-.cv-block {
-  margin-top: 14px;
-}
-
-.cv-block h2 {
-  margin-bottom: 6px;
-  font-size: 8.5pt;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--graphite);
-}
-
-.cv-skills {
+.creds li {
   display: grid;
-  gap: 2px;
-}
-
-.cv-skills div {
-  display: grid;
-  grid-template-columns: 26mm 1fr;
-}
-
-.cv-skills dt {
-  font-weight: 700;
-}
-
-.cv-skills dd {
-  margin: 0;
-}
-
-.cv-item + .cv-item {
-  margin-top: 9px;
-}
-
-.cv-item h3 {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 11pt;
-  font-weight: 700;
-}
-
-.cv-item h3 span {
-  font-size: 9pt;
-  font-weight: 400;
-  color: var(--graphite);
-  white-space: nowrap;
-}
-
-.cv-meta {
-  margin-top: 2px;
-  font-size: 9pt;
-  color: var(--graphite);
-}
-
-.cv-foot {
-  margin-top: 16px;
-  padding-top: 8px;
+  gap: 4px;
+  padding-top: 14px;
   border-top: 1px solid var(--line-d);
-  font-size: 9pt;
+}
+
+.creds strong {
+  font: 400 clamp(20px, 1.8vw, 26px) / 1.15 var(--font-paper), sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.creds a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.creds span {
+  font-size: 15px;
   color: var(--graphite);
 }
 
-@media print {
-  html:has(main.cv),
-  body:has(main.cv) {
-    background: #fff;
+.me-books q {
+  display: block;
+  margin: 6px 0 4px;
+  padding-left: 14px;
+  border-left: 3px solid var(--led);
+  font-family: var(--font-paper), sans-serif;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 640px) {
+  .creds {
+    grid-template-columns: 1fr;
   }
 
-  .cv {
-    padding: 0;
-  }
-
-  .cv-actions {
-    display: none;
-  }
-
-  .cv-sheet {
-    box-shadow: none;
+  .cv-float {
+    padding: 12px 15px;
+    font-size: 14px;
   }
 }
+

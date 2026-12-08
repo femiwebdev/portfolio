@@ -1,5 +1,5 @@
 // Headless Chrome over the DevTools protocol, with no dependencies (Node's own WebSocket).
-// Used by capture-screens.mjs and make-cv.mjs.
+// Used by capture-screens.mjs.
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
