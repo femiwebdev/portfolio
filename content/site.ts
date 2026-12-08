@@ -6,7 +6,6 @@ export const site = {
   description:
     'I build fast, considered web products and design the brands they carry: identities, campaigns and print, engineered and drawn by the same pair of hands.',
   location: 'Abuja, Nigeria',
-  email: 'olaroye@gmail.com',
   phones: [
     { display: '0901 179 9403', tel: '+2349011799403' },
     { display: '0903 364 2744', tel: '+2349033642744' },

@@ -41,7 +41,7 @@ export default function ContactForm() {
         body: JSON.stringify({ ...data, elapsed: Date.now() - startedAt.current }),
       });
       const json = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
-      if (!res.ok || !json?.ok) throw new Error(json?.error || 'Message not sent. Try again, or email me directly.');
+      if (!res.ok || !json?.ok) throw new Error(json?.error || 'Message not sent. Try again, or message me on WhatsApp.');
       setStatus('sent');
       setNote('Message sent. I reply within one working day.');
       form.reset();
@@ -50,7 +50,7 @@ export default function ContactForm() {
     } catch (err) {
       window.turnstile?.reset();
       setStatus('error');
-      setNote(err instanceof Error ? err.message : 'Message not sent. Try again, or email me directly.');
+      setNote(err instanceof Error ? err.message : 'Message not sent. Try again, or message me on WhatsApp.');
     }
   }
 

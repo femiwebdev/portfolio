@@ -26,7 +26,7 @@ export async function POST(req: Request) {
 
   const limit = rateLimit(`contact:${clientIp(req)}`, 5, 10 * 60_000);
   if (!limit.ok) {
-    return fail(429, 'Too many messages in a short time. Wait a few minutes, or email me directly.', {
+    return fail(429, 'Too many messages in a short time. Wait a few minutes, or message me on WhatsApp.', {
       'Retry-After': String(limit.retryAfter),
     });
   }
@@ -65,7 +65,7 @@ export async function POST(req: Request) {
   const from = process.env.CONTACT_FROM_EMAIL;
   if (!apiKey || !to || !from) {
     console.error('[contact] email provider is not configured');
-    return fail(503, 'The contact form is offline right now. Email me directly instead.');
+    return fail(503, 'The contact form is offline right now. Message me on WhatsApp instead.');
   }
 
   try {
@@ -83,11 +83,11 @@ export async function POST(req: Request) {
     });
     if (!res.ok) {
       console.error('[contact] provider rejected message', res.status, await res.text());
-      return fail(SEND_FAILED, 'Message not sent. Try again, or email me directly.');
+      return fail(SEND_FAILED, 'Message not sent. Try again, or message me on WhatsApp.');
     }
   } catch (err) {
     console.error('[contact] provider unreachable', err);
-    return fail(SEND_FAILED, 'Message not sent. Try again, or email me directly.');
+    return fail(SEND_FAILED, 'Message not sent. Try again, or message me on WhatsApp.');
   }
 
   return NextResponse.json({ ok: true });

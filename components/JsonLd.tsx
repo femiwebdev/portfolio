@@ -13,7 +13,6 @@ export default function JsonLd() {
         image: `${site.url}/me.webp`,
         jobTitle: ['Software Engineer', 'Graphic Designer'],
         telephone: '+2349011799403',
-        email: `mailto:${site.email}`,
         address: { '@type': 'PostalAddress', addressLocality: 'Abuja', addressCountry: 'NG' },
         sameAs: site.socials.map((s) => s.href),
         knowsAbout: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Prompt engineering', 'Brand identity', 'Graphic design', 'Typography'],

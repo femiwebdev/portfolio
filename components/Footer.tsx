@@ -8,16 +8,12 @@ export default function Footer() {
     <footer className="foot">
       <div className="foot-call">
         <p className="foot-kicker">Got something to build or launch?</p>
-        <a href={`mailto:${site.email}`} className="foot-mail" data-cursor="Write">
+        <Link href="/about#contact" className="foot-mail" data-cursor="Message">
           Say hello
-        </a>
+        </Link>
       </div>
 
       <div className="foot-grid">
-        <div>
-          <h2 className="foot-h">Write</h2>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-        </div>
         <div>
           <h2 className="foot-h">Call or WhatsApp</h2>
           {site.phones.map((p) => (

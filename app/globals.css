@@ -1107,7 +1107,7 @@ html:has(main > .day:only-child) {
 
 .foot-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px clamp(20px, 3vw, 48px);
   padding-top: 20px;
   border-top: 1px solid var(--line-n);

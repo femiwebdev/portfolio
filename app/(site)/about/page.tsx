@@ -185,12 +185,6 @@ export default function AboutPage() {
           <p className="prose">Tell me what you are building or launching. I reply within one working day.</p>
           <dl className="contact-details">
             <div>
-              <dt>Email</dt>
-              <dd>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
-              </dd>
-            </div>
-            <div>
               <dt>Call or WhatsApp</dt>
               <dd>
                 {site.phones.map((p) => (
