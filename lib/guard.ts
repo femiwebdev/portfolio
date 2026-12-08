@@ -60,19 +60,21 @@ export async function readCapped(req: Request, max: number): Promise<string | nu
 }
 
 // Passes when Turnstile isn't configured, so the form works without it.
-export async function turnstileOk(token: string, ip: string): Promise<boolean> {
+// `reason` (Cloudflare's error codes) goes to the logs when the check fails.
+export async function turnstileCheck(token: string, ip: string): Promise<{ ok: boolean; reason?: string }> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true;
-  if (!token || token.length > 2048) return false;
+  if (!secret) return { ok: true };
+  if (!token) return { ok: false, reason: 'no token sent' };
+  if (token.length > 2048) return { ok: false, reason: 'token too long' };
   try {
     const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       body: new URLSearchParams({ secret, response: token, remoteip: ip }),
       signal: AbortSignal.timeout(5000),
     });
-    const data = (await res.json()) as { success?: boolean };
-    return data.success === true;
-  } catch {
-    return false;
+    const data = (await res.json()) as { success?: boolean; 'error-codes'?: string[] };
+    return data.success === true ? { ok: true } : { ok: false, reason: (data['error-codes'] ?? []).join(',') || 'rejected' };
+  } catch (err) {
+    return { ok: false, reason: `siteverify unreachable: ${err instanceof Error ? err.message : 'unknown'}` };
   }
 }

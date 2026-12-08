@@ -1,24 +1,71 @@
 'use client';
 
 import Script from 'next/script';
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+type Turnstile = {
+  render: (
+    el: HTMLElement,
+    opts: {
+      sitekey: string;
+      theme?: 'light' | 'dark' | 'auto';
+      callback?: (token: string) => void;
+      'expired-callback'?: () => void;
+      'error-callback'?: () => void;
+    },
+  ) => string;
+  reset: (id?: string) => void;
+  remove: (id: string) => void;
+};
 declare global {
   interface Window {
-    turnstile?: { reset: (el?: string | HTMLElement) => void };
+    turnstile?: Turnstile;
   }
 }
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const LIMITS = { name: 100, email: 254, message: 5000 };
+const SEND_FAILED = 'Message not sent. Try again, or message me on WhatsApp.';
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [note, setNote] = useState('');
   // bots submit instantly; people take a few seconds
   const startedAt = useRef(Date.now());
+
+  // The human check is rendered explicitly every time the form mounts. Implicit
+  // rendering only runs when Cloudflare's script first loads, so after navigating
+  // away and back the widget was missing and every message was refused.
+  const widgetBox = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
+  const [token, setToken] = useState('');
+
+  const renderWidget = () => {
+    if (!TURNSTILE_KEY || !widgetBox.current || !window.turnstile || widgetId.current) return;
+    widgetId.current = window.turnstile.render(widgetBox.current, {
+      sitekey: TURNSTILE_KEY,
+      theme: 'light',
+      callback: (t) => setToken(t),
+      'expired-callback': () => setToken(''),
+      'error-callback': () => setToken(''),
+    });
+  };
+
+  const resetWidget = () => {
+    setToken('');
+    if (widgetId.current && window.turnstile) window.turnstile.reset(widgetId.current);
+  };
+
+  useEffect(() => {
+    renderWidget(); // the script may already be loaded from an earlier visit
+    return () => {
+      if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
+      widgetId.current = null;
+    };
+  }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -31,6 +78,11 @@ export default function ContactForm() {
       setNote('Add your name, email and a message of at least 10 characters.');
       return;
     }
+    if (TURNSTILE_KEY && !token) {
+      setStatus('error');
+      setNote('Please complete the “Verify you are human” check, then send again.');
+      return;
+    }
 
     setStatus('sending');
     setNote('');
@@ -38,19 +90,19 @@ export default function ContactForm() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, elapsed: Date.now() - startedAt.current }),
+        body: JSON.stringify({ ...data, 'cf-turnstile-response': token, elapsed: Date.now() - startedAt.current }),
       });
       const json = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
-      if (!res.ok || !json?.ok) throw new Error(json?.error || 'Message not sent. Try again, or message me on WhatsApp.');
+      if (!res.ok || !json?.ok) throw new Error(json?.error || SEND_FAILED);
       setStatus('sent');
       setNote('Message sent. I reply within one working day.');
       form.reset();
-      window.turnstile?.reset();
+      resetWidget();
       startedAt.current = Date.now();
     } catch (err) {
-      window.turnstile?.reset();
+      resetWidget();
       setStatus('error');
-      setNote(err instanceof Error ? err.message : 'Message not sent. Try again, or message me on WhatsApp.');
+      setNote(err instanceof Error ? err.message : SEND_FAILED);
     }
   }
 
@@ -78,17 +130,23 @@ export default function ContactForm() {
         <span>Brief, deadline and budget</span>
         <textarea name="message" rows={4} required minLength={10} maxLength={LIMITS.message} />
       </label>
-      {/* honeypot */}
+      {/* Honeypot for bots. Its name and label are deliberately meaningless: a field
+          called "website" was being filled by browser autofill, and the server then
+          dropped real messages as spam. */}
       <div className="cform-hp" aria-hidden="true">
         <label>
-          Company website
-          <input name="website" tabIndex={-1} autoComplete="off" />
+          Leave this empty
+          <input name="hp_field" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
       {TURNSTILE_KEY ? (
         <>
-          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
-          <div className="cf-turnstile" data-sitekey={TURNSTILE_KEY} data-theme="light" />
+          <Script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+            strategy="afterInteractive"
+            onReady={renderWidget}
+          />
+          <div ref={widgetBox} className="cform-check" />
         </>
       ) : null}
       <span className="cform-status" role="status" aria-live="polite" data-status={status}>

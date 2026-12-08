@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { clientIp, isJson, oneLine, rateLimit, readCapped, sameOrigin, turnstileOk } from '@/lib/guard';
+import { clientIp, isJson, oneLine, rateLimit, readCapped, sameOrigin, turnstileCheck } from '@/lib/guard';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,11 +21,17 @@ const fail = (status: number, error: string, headers?: HeadersInit) =>
   NextResponse.json({ ok: false, error }, { status, headers });
 
 export async function POST(req: Request) {
-  if (!sameOrigin(req)) return fail(403, 'Requests must come from this site.');
+  // Every refusal is logged with its reason (never the message itself), so a message
+  // that "didn't arrive" can be traced in the Vercel logs.
+  if (!sameOrigin(req)) {
+    console.warn('[contact] refused: not same-origin', req.headers.get('origin'));
+    return fail(403, 'Requests must come from this site.');
+  }
   if (!isJson(req)) return fail(415, 'The form data could not be read. Refresh the page and try again.');
 
   const limit = rateLimit(`contact:${clientIp(req)}`, 5, 10 * 60_000);
   if (!limit.ok) {
+    console.warn('[contact] refused: rate limited');
     return fail(429, 'Too many messages in a short time. Wait a few minutes, or message me on WhatsApp.', {
       'Retry-After': String(limit.retryAfter),
     });
@@ -50,13 +56,19 @@ export async function POST(req: Request) {
   const elapsed = typeof body.elapsed === 'number' ? body.elapsed : 0;
 
   // bots get a fake success so they learn nothing
-  if (str('website') || elapsed < 3000) return NextResponse.json({ ok: true });
+  if (str('hp_field') || elapsed < 3000) {
+    console.warn('[contact] dropped as spam:', str('hp_field') ? 'honeypot filled' : `sent after ${elapsed}ms`);
+    return NextResponse.json({ ok: true });
+  }
 
-  if (!(await turnstileOk(str('cf-turnstile-response'), clientIp(req)))) {
-    return fail(403, 'Please complete the human check and send again.');
+  const human = await turnstileCheck(str('cf-turnstile-response'), clientIp(req));
+  if (!human.ok) {
+    console.warn('[contact] refused: human check failed:', human.reason);
+    return fail(403, 'The “Verify you are human” check didn’t go through. Complete it again, then send.');
   }
 
   if (!name || !isEmail(email) || message.length < 10 || message.length > 5000) {
+    console.warn('[contact] refused: invalid fields');
     return fail(422, 'Add your name, a valid email and a message between 10 and 5,000 characters.');
   }
 
@@ -85,6 +97,8 @@ export async function POST(req: Request) {
       console.error('[contact] provider rejected message', res.status, await res.text());
       return fail(SEND_FAILED, 'Message not sent. Try again, or message me on WhatsApp.');
     }
+    const sent = (await res.json().catch(() => null)) as { id?: string } | null;
+    console.info('[contact] sent; Resend id', sent?.id ?? 'unknown');
   } catch (err) {
     console.error('[contact] provider unreachable', err);
     return fail(SEND_FAILED, 'Message not sent. Try again, or message me on WhatsApp.');
